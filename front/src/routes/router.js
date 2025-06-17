@@ -9,6 +9,10 @@ const Router = {
     },
 
     init: () => {
+        if (!window.location.hash) {
+            window.location.hash = 'test';
+        }
+
         const handleRouteChange = () => {
             const path = window.location.hash.slice(1);
             const route = Router.routes[path];
