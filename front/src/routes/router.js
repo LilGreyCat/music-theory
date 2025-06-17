@@ -9,18 +9,14 @@ const Router = {
     },
 
     init: () => {
-        if (!window.location.hash) {
-            window.location.hash = 'test';
-        }
-
         const handleRouteChange = () => {
             const path = window.location.hash.slice(1);
             const route = Router.routes[path];
             const app = document.getElementById('app');
 
             if (route) {
-                if (route.init) route.init();
                 app.innerHTML = route.render();
+                if (route.init) route.init();
             } else {
                 app.innerHTML = '<h1>404: Not Found</h1>';
             }
