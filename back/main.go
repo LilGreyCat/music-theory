@@ -43,6 +43,9 @@ func scaleHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
+	// Allow requests from a different origin (e.g. a dev server on :5173)
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
 	fmt.Fprint(w, string(jsonData))
 }
 
