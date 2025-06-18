@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Go build artifacts
+/bin/
+/pkg/
+*.exe
+*.out
+*.test
+
+# Misc
+.env
