@@ -2,7 +2,8 @@ package utils
 
 import (
 	"encoding/json"
-	"music-theory/models"
+
+	"github.com/LilGreyCat/music-theory/models"
 )
 
 // Utility: Get index of string in slice

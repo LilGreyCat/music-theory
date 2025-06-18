@@ -1,10 +1,11 @@
 package music
 
 import (
-	"music-theory/global"
-	"music-theory/models"
-	"music-theory/utils"
 	"strings"
+
+	"github.com/LilGreyCat/music-theory/global"
+	"github.com/LilGreyCat/music-theory/models"
+	"github.com/LilGreyCat/music-theory/utils"
 )
 
 // BuildFullScale returns notes with names and interval roles

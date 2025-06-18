@@ -4,7 +4,7 @@ import (
 	"log"
 	"net/http"
 
-	"music-theory/routes"
+	"github.com/LilGreyCat/music-theory/routes"
 )
 
 func main() {

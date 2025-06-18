@@ -4,10 +4,10 @@ import (
 	"log"
 	"net/http"
 
-	"music-theory/global"
-	"music-theory/music"
-	"music-theory/requests"
-	"music-theory/responses"
+	"github.com/LilGreyCat/music-theory/global"
+	"github.com/LilGreyCat/music-theory/music"
+	"github.com/LilGreyCat/music-theory/requests"
+	"github.com/LilGreyCat/music-theory/responses"
 )
 
 // ScaleHandler is an HTTP handler which generates a musical scale based on

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"music-theory/models"
+	"github.com/LilGreyCat/music-theory/models"
 )
 
 // WriteJSON marshals the given data into JSON and writes it to the given http.ResponseWriter.

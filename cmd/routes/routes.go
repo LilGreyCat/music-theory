@@ -1,8 +1,9 @@
 package routes
 
 import (
-	"music-theory/handlers"
 	"net/http"
+
+	"github.com/LilGreyCat/music-theory/handlers"
 )
 
 // SetupRoutes initializes and returns an HTTP server mux with all necessary route handlers.
