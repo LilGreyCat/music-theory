@@ -1,6 +1,7 @@
 package modes
 
 import (
+	"music-theory/constants"
 	"music-theory/models"
 	"music-theory/utils"
 	"strings"
@@ -8,10 +9,10 @@ import (
 
 // Rotate chromatic scale starting from root
 func rotateChromatic(root string) []string {
-	idx := utils.IndexOf(models.ChromaticSharps, root)
+	idx := utils.IndexOf(constants.ChromaticSharps, root)
 	if idx == -1 {
-		if sharp, ok := models.Enharmonics[root]; ok {
-			idx = utils.IndexOf(models.ChromaticSharps, sharp)
+		if sharp, ok := constants.Enharmonics[root]; ok {
+			idx = utils.IndexOf(constants.ChromaticSharps, sharp)
 			if idx == -1 {
 				return nil
 			}
@@ -19,7 +20,7 @@ func rotateChromatic(root string) []string {
 			return nil
 		}
 	}
-	return append(models.ChromaticSharps[idx:], models.ChromaticSharps[:idx]...)
+	return append(constants.ChromaticSharps[idx:], constants.ChromaticSharps[:idx]...)
 }
 
 // CorrectNoteSpelling chooses the proper enharmonic spelling based on the expected letter
@@ -27,7 +28,7 @@ func correctNoteSpelling(note, expectedLetter string) string {
 	if strings.HasPrefix(note, expectedLetter) {
 		return note
 	}
-	if alt, ok := models.Enharmonics[note]; ok && strings.HasPrefix(alt, expectedLetter) {
+	if alt, ok := constants.Enharmonics[note]; ok && strings.HasPrefix(alt, expectedLetter) {
 		return alt
 	}
 	return note
@@ -41,7 +42,7 @@ func BuildFullScale(root, mode string, formula []int) *models.Scale {
 	}
 
 	rootLetter := strings.ToUpper(string(root[0]))
-	rootLetterIndex := utils.IndexOf(models.Letters, rootLetter)
+	rootLetterIndex := utils.IndexOf(constants.Letters, rootLetter)
 	if rootLetterIndex == -1 {
 		return nil
 	}
@@ -50,10 +51,10 @@ func BuildFullScale(root, mode string, formula []int) *models.Scale {
 
 	for i, step := range formula {
 		note := chromatic[step%12]
-		expectedLetter := models.Letters[(rootLetterIndex+i)%7]
+		expectedLetter := constants.Letters[(rootLetterIndex+i)%7]
 		name := correctNoteSpelling(note, expectedLetter)
 
-		interval := models.IntervalRoles[step%12]
+		interval := constants.IntervalRoles[step%12]
 
 		notes[i] = models.ScaleNote{
 			Name: name,

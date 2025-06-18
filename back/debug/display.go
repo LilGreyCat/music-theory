@@ -3,6 +3,7 @@ package debug
 import (
 	"fmt"
 
+	"music-theory/constants"
 	"music-theory/models"
 	"music-theory/modes"
 )
@@ -28,8 +29,8 @@ func DebugPrintScale(scale *models.Scale) {
 func DisplayAllModes(root string) {
 	fmt.Printf("Modes for root: %s\n\n", root)
 
-	for _, mode := range models.ModeOrder {
-		formula := models.ModeFormulas[mode]
+	for _, mode := range constants.ModeOrder {
+		formula := constants.ModeFormulas[mode]
 		scale := modes.BuildFullScale(root, mode, formula)
 
 		if scale != nil {

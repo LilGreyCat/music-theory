@@ -5,7 +5,7 @@ import (
 	"log"
 	"net/http"
 
-	"music-theory/models"
+	"music-theory/constants"
 	"music-theory/modes"
 	"music-theory/utils"
 )
@@ -23,7 +23,7 @@ func scaleHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	formula, ok := models.ModeFormulas[mode]
+	formula, ok := constants.ModeFormulas[mode]
 	if !ok {
 		http.Error(w, "invalid mode", http.StatusBadRequest)
 		return

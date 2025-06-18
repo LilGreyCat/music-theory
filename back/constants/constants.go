@@ -1,4 +1,4 @@
-package models
+package constants
 
 // Chromatic scale (sharp notation for base reference)
 var ChromaticSharps = []string{"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"}
@@ -11,6 +11,21 @@ var Enharmonics = map[string]string{
 
 // Diatonic letter sequence
 var Letters = []string{"C", "D", "E", "F", "G", "A", "B"}
+
+var IntervalRoles = []string{
+	"Perfect Unison", // 0
+	"Minor Second",   // 1
+	"Major Second",   // 2
+	"Minor Third",    // 3
+	"Major Third",    // 4
+	"Perfect Fourth", // 5
+	"Tritone",        // 6
+	"Perfect Fifth",  // 7
+	"Minor Sixth",    // 8
+	"Major Sixth",    // 9
+	"Minor Seventh",  // 10
+	"Major Seventh",  // 11
+}
 
 var ModeOrder = []string{
 	"Ionian",

@@ -1,18 +1,18 @@
 package legacy
 
 import (
-	"music-theory/models"
+	"music-theory/constants"
 )
 
 // Old code, not used anymore
 
 // NewIntervalCircle creates a circular doubly linked list of intervals
-func NewIntervalCircle() *models.IntervalNode {
-	nodes := make([]*models.IntervalNode, 12)
+func NewIntervalCircle() *IntervalNode {
+	nodes := make([]*IntervalNode, 12)
 
 	// Step 1: Create all nodes
-	for i, role := range models.IntervalRoles {
-		nodes[i] = &models.IntervalNode{
+	for i, role := range constants.IntervalRoles {
+		nodes[i] = &IntervalNode{
 			Role:  role,
 			Index: i,
 		}
@@ -28,10 +28,10 @@ func NewIntervalCircle() *models.IntervalNode {
 }
 
 // GenerateIntervalCircle creates a circular doubly linked list of intervals
-func GenerateIntervalCircle() *models.IntervalNode {
-	var head, prev *models.IntervalNode
-	for i, role := range models.IntervalRoles {
-		node := &models.IntervalNode{
+func GenerateIntervalCircle() *IntervalNode {
+	var head, prev *IntervalNode
+	for i, role := range constants.IntervalRoles {
+		node := &IntervalNode{
 			Role:  role,
 			Index: i,
 		}
@@ -47,4 +47,11 @@ func GenerateIntervalCircle() *models.IntervalNode {
 	head.Prev = prev
 	prev.Next = head
 	return head
+}
+
+type IntervalNode struct {
+	Role  string // e.g., "Major Third"
+	Index int    // 0–11 (semitone distance from tonic)
+	Next  *IntervalNode
+	Prev  *IntervalNode
 }
