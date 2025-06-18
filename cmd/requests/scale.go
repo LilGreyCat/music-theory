@@ -10,6 +10,9 @@ type ScaleRequest struct {
 	Mode string
 }
 
+// ParseScaleRequest extracts the root and mode from the query string of a
+// request and returns a ScaleRequest. If the request is missing either the root
+// or mode, it returns an error.
 func ParseScaleRequest(r *http.Request) (*ScaleRequest, error) {
 	q := r.URL.Query()
 	root := q.Get("root")

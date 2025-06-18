@@ -7,6 +7,9 @@ import (
 	"music-theory/models"
 )
 
+// WriteJSON marshals the given data into JSON and writes it to the given http.ResponseWriter.
+// It sets the Content-Type header to application/json, and allows GET and OPTIONS requests
+// from any origin.
 func WriteJSON(w http.ResponseWriter, data *models.Scale) error {
 	jsonData, err := json.Marshal(data)
 	if err != nil {

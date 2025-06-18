@@ -28,11 +28,17 @@ func BuildFullScale(root, mode string, formula []int) *models.Scale {
 	}
 }
 
+// getRootLetterIndex returns the index of the first letter of the root note
+// in the diatonic letter sequence. The root note is converted to uppercase
+// to match the letter sequence. If the letter is not found, it returns -1.
 func getRootLetterIndex(root string) int {
 	rootLetter := strings.ToUpper(string(root[0]))
 	return utils.IndexOf(global.Letters, rootLetter)
 }
 
+// buildScaleNotes constructs a slice of ScaleNote objects representing the notes of a scale with a given root and mode.
+// It takes the chromatic scale starting from the root note, a slice of semitone offsets representing the mode's formula,
+// and the index of the root letter in the slice of diatonic letters. It returns the slice of ScaleNote objects.
 func buildScaleNotes(chromatic []string, formula []int, rootLetterIndex int) []models.ScaleNote {
 	notes := make([]models.ScaleNote, len(formula))
 
