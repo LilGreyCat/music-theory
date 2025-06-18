@@ -24,11 +24,9 @@ dist-ssr
 *.sw?
 
 # Go build artifacts
-/bin/
-/pkg/
-*.exe
-*.out
-*.test
-
-# Misc
-.env
+/cmd/bin/
+/cmd/pkg/
+/cmd/*.exe
+/cmd/*.out
+cmd/*.test
+cmd/.env
