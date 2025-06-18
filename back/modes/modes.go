@@ -42,6 +42,7 @@ func BuildFullScale(root, mode string, formula []int) *models.Scale {
 	}
 
 	rootLetter := strings.ToUpper(string(root[0]))
+
 	rootLetterIndex := utils.IndexOf(constants.Letters, rootLetter)
 	if rootLetterIndex == -1 {
 		return nil

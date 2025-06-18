@@ -45,7 +45,9 @@ export const testPage = {
 async function fetchScale() {
     const root = document.getElementById('root').value;
     const mode = document.getElementById('mode').value;
-    const res = await fetch(`/scale?root=${root}&mode=${mode}`);
+    const encodedRoot = encodeURIComponent(root);
+    const encodedMode = encodeURIComponent(mode);
+    const res = await fetch(`/scale?root=${encodedRoot}&mode=${encodedMode}`);
     const data = await res.json();
 
     const result = document.getElementById('result');
