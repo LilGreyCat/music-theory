@@ -7,7 +7,51 @@ import (
 	"strings"
 )
 
-// Rotate chromatic scale starting from root
+// BuildFullScale returns notes with names and interval roles
+func BuildFullScale(root, mode string, formula []int) *models.Scale {
+	chromatic := rotateChromatic(root)
+	if chromatic == nil {
+		return nil
+	}
+
+	rootLetterIndex := getRootLetterIndex(root)
+	if rootLetterIndex == -1 {
+		return nil
+	}
+
+	notes := buildScaleNotes(chromatic, formula, rootLetterIndex)
+
+	return &models.Scale{
+		Root:  root,
+		Mode:  mode,
+		Notes: notes,
+	}
+}
+
+func getRootLetterIndex(root string) int {
+	rootLetter := strings.ToUpper(string(root[0]))
+	return utils.IndexOf(constants.Letters, rootLetter)
+}
+
+func buildScaleNotes(chromatic []string, formula []int, rootLetterIndex int) []models.ScaleNote {
+	notes := make([]models.ScaleNote, len(formula))
+
+	for i, step := range formula {
+		note := chromatic[step%12]
+		expectedLetter := constants.Letters[(rootLetterIndex+i)%7]
+		name := correctNoteSpelling(note, expectedLetter)
+		interval := constants.IntervalRoles[step%12]
+
+		notes[i] = models.ScaleNote{
+			Name: name,
+			Role: interval,
+		}
+	}
+
+	return notes
+}
+
+// rotateChromatic rotates the chromatic scale starting from root
 func rotateChromatic(root string) []string {
 	idx := utils.IndexOf(constants.ChromaticSharps, root)
 	if idx == -1 {
@@ -23,7 +67,7 @@ func rotateChromatic(root string) []string {
 	return append(constants.ChromaticSharps[idx:], constants.ChromaticSharps[:idx]...)
 }
 
-// CorrectNoteSpelling chooses the proper enharmonic spelling based on the expected letter
+// correctNoteSpelling chooses the proper enharmonic spelling based on the expected letter
 func correctNoteSpelling(note, expectedLetter string) string {
 	if strings.HasPrefix(note, expectedLetter) {
 		return note
@@ -32,40 +76,4 @@ func correctNoteSpelling(note, expectedLetter string) string {
 		return alt
 	}
 	return note
-}
-
-// BuildFullScale returns notes with names and interval roles
-func BuildFullScale(root, mode string, formula []int) *models.Scale {
-	chromatic := rotateChromatic(root)
-	if chromatic == nil {
-		return nil
-	}
-
-	rootLetter := strings.ToUpper(string(root[0]))
-
-	rootLetterIndex := utils.IndexOf(constants.Letters, rootLetter)
-	if rootLetterIndex == -1 {
-		return nil
-	}
-
-	notes := make([]models.ScaleNote, len(formula))
-
-	for i, step := range formula {
-		note := chromatic[step%12]
-		expectedLetter := constants.Letters[(rootLetterIndex+i)%7]
-		name := correctNoteSpelling(note, expectedLetter)
-
-		interval := constants.IntervalRoles[step%12]
-
-		notes[i] = models.ScaleNote{
-			Name: name,
-			Role: interval,
-		}
-	}
-
-	return &models.Scale{
-		Root:  root,
-		Mode:  mode,
-		Notes: notes,
-	}
 }
