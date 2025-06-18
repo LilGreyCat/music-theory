@@ -1,7 +1,7 @@
-package modes
+package music
 
 import (
-	"music-theory/constants"
+	"music-theory/global"
 	"music-theory/models"
 	"music-theory/utils"
 	"strings"
@@ -30,7 +30,7 @@ func BuildFullScale(root, mode string, formula []int) *models.Scale {
 
 func getRootLetterIndex(root string) int {
 	rootLetter := strings.ToUpper(string(root[0]))
-	return utils.IndexOf(constants.Letters, rootLetter)
+	return utils.IndexOf(global.Letters, rootLetter)
 }
 
 func buildScaleNotes(chromatic []string, formula []int, rootLetterIndex int) []models.ScaleNote {
@@ -38,9 +38,9 @@ func buildScaleNotes(chromatic []string, formula []int, rootLetterIndex int) []m
 
 	for i, step := range formula {
 		note := chromatic[step%12]
-		expectedLetter := constants.Letters[(rootLetterIndex+i)%7]
+		expectedLetter := global.Letters[(rootLetterIndex+i)%7]
 		name := correctNoteSpelling(note, expectedLetter)
-		interval := constants.IntervalRoles[step%12]
+		interval := global.IntervalRoles[step%12]
 
 		notes[i] = models.ScaleNote{
 			Name: name,
@@ -53,10 +53,10 @@ func buildScaleNotes(chromatic []string, formula []int, rootLetterIndex int) []m
 
 // rotateChromatic rotates the chromatic scale starting from root
 func rotateChromatic(root string) []string {
-	idx := utils.IndexOf(constants.ChromaticSharps, root)
+	idx := utils.IndexOf(global.ChromaticSharps, root)
 	if idx == -1 {
-		if sharp, ok := constants.Enharmonics[root]; ok {
-			idx = utils.IndexOf(constants.ChromaticSharps, sharp)
+		if sharp, ok := global.Enharmonics[root]; ok {
+			idx = utils.IndexOf(global.ChromaticSharps, sharp)
 			if idx == -1 {
 				return nil
 			}
@@ -64,7 +64,7 @@ func rotateChromatic(root string) []string {
 			return nil
 		}
 	}
-	return append(constants.ChromaticSharps[idx:], constants.ChromaticSharps[:idx]...)
+	return append(global.ChromaticSharps[idx:], global.ChromaticSharps[:idx]...)
 }
 
 // correctNoteSpelling chooses the proper enharmonic spelling based on the expected letter
@@ -72,7 +72,7 @@ func correctNoteSpelling(note, expectedLetter string) string {
 	if strings.HasPrefix(note, expectedLetter) {
 		return note
 	}
-	if alt, ok := constants.Enharmonics[note]; ok && strings.HasPrefix(alt, expectedLetter) {
+	if alt, ok := global.Enharmonics[note]; ok && strings.HasPrefix(alt, expectedLetter) {
 		return alt
 	}
 	return note

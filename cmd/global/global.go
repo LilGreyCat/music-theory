@@ -1,4 +1,4 @@
-package constants
+package global
 
 // Chromatic scale (sharp notation for base reference)
 var ChromaticSharps = []string{"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"}
