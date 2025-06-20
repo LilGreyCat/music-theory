@@ -8,9 +8,10 @@ const Router = {
        };
     },
 
+
     init: () => {
         if (!window.location.hash) {
-            window.location.hash = 'test';
+            window.location.hash = 'scaleExplorer';
         }
 
         const handleRouteChange = () => {

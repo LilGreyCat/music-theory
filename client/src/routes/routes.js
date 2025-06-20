@@ -1,6 +1,6 @@
 import { Router } from './router.js';
-import { testPage } from '../pages/test.js';
+import { ScaleExplorer } from '../pages/scale-explorer.js';
 
 export const initRoutes = () => {
-    Router.addRoute('test', testPage.render, testPage.init);
+    Router.addRoute('scaleExplorer', ScaleExplorer.render, ScaleExplorer.init);
 };

@@ -1,34 +1,13 @@
-export const testPage = {
+import { RootNoteMenu } from "../components/root-note-menu.js";
+import { ModeMenu } from "../components/mode-menu.js";
+
+export const ScaleExplorer = {
     render: () => `
         <div class="container">
             <h1>Scale Explorer</h1>
 
-            <label for="root">Root Note:</label>
-            <select id="root">
-                <option>C</option>
-                <option>C#</option>
-                <option>D</option>
-                <option>Eb</option>
-                <option>E</option>
-                <option>F</option>
-                <option>F#</option>
-                <option>G</option>
-                <option>Ab</option>
-                <option>A</option>
-                <option>Bb</option>
-                <option>B</option>
-            </select>
-
-            <label for="mode">Mode:</label>
-            <select id="mode">
-                <option>Ionian</option>
-                <option>Dorian</option>
-                <option>Phrygian</option>
-                <option>Lydian</option>
-                <option>Mixolydian</option>
-                <option>Aeolian</option>
-                <option>Locrian</option>
-            </select>
+            ${RootNoteMenu.render()}
+            ${ModeMenu.render()}
 
             <button id="generate">Generate Scale</button>
 
