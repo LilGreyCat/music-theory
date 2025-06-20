@@ -24,8 +24,10 @@ export const ScaleExplorer = {
 async function fetchScale() {
     const root = document.getElementById('root').value;
     const mode = document.getElementById('mode').value;
+
     const encodedRoot = encodeURIComponent(root);
     const encodedMode = encodeURIComponent(mode);
+
     const res = await fetch(`/scale?root=${encodedRoot}&mode=${encodedMode}`);
     const data = await res.json();
 
@@ -36,4 +38,4 @@ async function fetchScale() {
     } else {
         result.textContent = "Could not generate scale.";
     }
-}
+};
