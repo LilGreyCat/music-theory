@@ -55,5 +55,6 @@
 .root-note.menu span:hover,
 .root-note.menu .active {
     background: var(--color-on-primary);
-    transform: scale(1.1);
+    box-shadow: 0 2px 8px var(--color-shadow);
+    transform: scale(1.2);
 }

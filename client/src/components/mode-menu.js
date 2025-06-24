@@ -13,6 +13,7 @@ export const ModeMenu = {
                 <span class="mode" data-mode="Aeolian">VI</span>
                 <span class="mode" data-mode="Locrian">VII</span>
             </div>
+            <div class="mode-displayer"></div>
         </div>
     `,
 
