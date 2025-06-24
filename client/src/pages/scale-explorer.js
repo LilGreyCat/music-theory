@@ -2,11 +2,11 @@ import { RootNoteMenu } from "../components/root-note-menu.js";
 import { ModeMenu } from "../components/mode-menu.js";
 
 export const ScaleExplorer = {
-    render: () => `
+    render: (state) => `
         <div class="container">
             <h1>Scale Explorer</h1>
             ${RootNoteMenu.render()}
-            ${ModeMenu.render()}
+            ${ModeMenu.render(state)}
             <div class="scale" id="scale"></div>
         </div>
     `,

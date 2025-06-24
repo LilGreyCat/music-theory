@@ -55,10 +55,11 @@
 
 .mode-displayer {
     height: 45px;
-    width: 150px;
+    width: 175px;
 
     margin-bottom: 15px;    
     text-align: center;
+    color: var(--color-text-medium);
     font-size: 1.5rem;
     font-weight: bold;
 

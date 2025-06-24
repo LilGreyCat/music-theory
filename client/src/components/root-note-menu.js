@@ -22,6 +22,16 @@ export const RootNoteMenu = {
     `,
 
     init: ({ state, updateState }) => {
+        if (state.root) {
+            document.querySelectorAll('[data-note]').forEach(el => {
+                if (el.dataset.note === state.root) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+        }
+
         document.querySelector('.root-note.menu')
                 .addEventListener('click', e => {
             if (e.target.className === "note") {
