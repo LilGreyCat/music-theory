@@ -1,6 +1,8 @@
+import { fetchScale } from "../utils/fetch-scale.js";
+
 export const RootNoteMenu = {
     render: () => `
-        <div class="root-note container">
+        <div class="root-note wrapper">
             <label for="root-note menu">Pick a <strong>root note</strong></label>
             <div class="root-note menu">
                 <span class="note" data-note="C">C</span>
@@ -19,11 +21,15 @@ export const RootNoteMenu = {
         </div>
     `,
 
-    init: ({ updateState }) => {
+    init: ({ state, updateState }) => {
         document.querySelector('.root-note.menu')
                 .addEventListener('click', e => {
             if (e.target.className === "note") {
+                const notes = document.querySelectorAll('.root-note.menu .note');
+                notes.forEach(note => note.classList.remove('active'));
+                e.target.classList.add('active');
                 updateState({ root: e.target.dataset.note });
+                fetchScale(state.root, state.mode);
             }
         });
     },

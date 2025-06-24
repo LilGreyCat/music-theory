@@ -1,6 +1,6 @@
 let state = JSON.parse(sessionStorage.getItem('state')) || {
-    root: 'C',
-    mode: 'Ionian',
+    root: null,
+    mode: null,
 };
 
 const updateState = (newState) => {

@@ -1,6 +1,7 @@
 @import url('./settings.css');
 @import url('./fonts.css');
 @import url('./root-note-menu.css');
+@import url('./mode-menu.css');
 
 * {
   margin: 0;
