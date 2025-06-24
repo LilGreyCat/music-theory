@@ -1,0 +1,62 @@
+:root {
+    color-scheme: light dark;
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* Backgrounds & surfaces */
+    --color-bg:         #FFFFFF;
+    --color-surface:    #F5F5F5;
+
+    /* Text */
+    --color-text-high:  #212121;
+    --color-text-medium:#495057;
+    --color-text-low:   #6C757D;
+
+    /* Primary / Brand accent */
+    --color-primary:    #1E88E5;
+    --color-on-primary: #FFFFFF;
+
+    /* Secondary accent */
+    --color-secondary:    #26A69A;
+    --color-on-secondary: #FFFFFF;
+
+    /* Borders, dividers, shadows */
+    --color-border:     #E0E0E0;
+    --color-shadow:     rgba(0, 0, 0, 0.1);
+
+    /* Feedback */
+    --color-success:    #4CAF50;
+    --color-error:      #D32F2F;
+    --color-warning:    #FFA000;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Backgrounds & surfaces */
+        --color-bg:         #121212;
+        --color-surface:    #1E1E1E;
+
+        /* Text */
+        --color-text-high:  #E0E0E0;
+        --color-text-medium:#B0B0B0;
+        --color-text-low:   #808080;
+
+        /* Primary / Brand accent */
+        --color-primary:    #90CAF9;
+        --color-on-primary: #121212;
+
+        /* Secondary accent */
+        --color-secondary:    #80CBC4;
+        --color-on-secondary: #121212;
+
+        /* Borders, dividers, shadows */
+        --color-border:     #333333;
+        --color-shadow:     rgba(0, 0, 0, 0.6);
+    }
+}

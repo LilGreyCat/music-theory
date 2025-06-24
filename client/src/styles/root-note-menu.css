@@ -1,0 +1,54 @@
+.root-note.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.root-note.menu {
+    width: 90%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: space-between;
+}
+
+.root-note.menu span {
+    cursor: pointer;
+    
+    height: 45px;
+    width: 45px;
+
+    font-family: 'NotoMusic';
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    display: inline-block;
+    margin: 0 .2em;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+
+    transition: transform 0.2s ease;
+}
+
+/* 360° / 12 steps = 30° per semitone */
+.root-note.menu span:nth-child(1)  { color: hsl(0   , 80%, 60%); }  /* C    → Red     */
+.root-note.menu span:nth-child(2)  { color: hsl(30  , 80%, 60%); }  /* C♯/D♭ → Orange  */
+.root-note.menu span:nth-child(3)  { color: hsl(60  , 80%, 60%); }  /* D    → Yellow  */
+.root-note.menu span:nth-child(4)  { color: hsl(90  , 80%, 60%); }  /* E♭   → Lime    */
+.root-note.menu span:nth-child(5)  { color: hsl(120 , 80%, 60%); }  /* E    → Green   */
+.root-note.menu span:nth-child(6)  { color: hsl(150 , 80%, 60%); }  /* F    → Mint    */
+.root-note.menu span:nth-child(7)  { color: hsl(180 , 80%, 60%); }  /* F♯   → Cyan    */
+.root-note.menu span:nth-child(8)  { color: hsl(210 , 80%, 60%); }  /* G    → Sky-blue*/
+.root-note.menu span:nth-child(9)  { color: hsl(240 , 80%, 60%); }  /* A♭   → Blue    */
+.root-note.menu span:nth-child(10) { color: hsl(270 , 80%, 60%); }  /* A    → Violet  */
+.root-note.menu span:nth-child(11) { color: hsl(300 , 80%, 60%); }  /* B♭   → Magenta */
+.root-note.menu span:nth-child(12) { color: hsl(330 , 80%, 60%); }  /* B    → Rose    */
+
+.root-note.menu span:hover,
+.root-note.menu span:active {
+    background: var(--color-on-primary);
+    transform: scale(1.1);
+}

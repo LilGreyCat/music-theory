@@ -15,16 +15,14 @@ export const ScaleExplorer = {
         </div>
     `,
         
-    init: () => {
+    init: ({ state, updateState }) => {
+        RootNoteMenu.init({ updateState });
         const button = document.getElementById('generate');
-        button.addEventListener('click', fetchScale);
+        button.addEventListener('click', () => fetchScale(state.root, state.mode));
   }
 };
 
-async function fetchScale() {
-    const root = document.getElementById('root').value;
-    const mode = document.getElementById('mode').value;
-
+async function fetchScale(root, mode) {
     const encodedRoot = encodeURIComponent(root);
     const encodedMode = encodeURIComponent(mode);
 

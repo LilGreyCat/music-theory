@@ -9,7 +9,7 @@ const Router = {
     },
 
 
-    init: () => {
+    init: ({ state, updateState }) => {
         if (!window.location.hash) {
             window.location.hash = 'scaleExplorer';
         }
@@ -20,8 +20,8 @@ const Router = {
             const app = document.getElementById('app');
 
             if (route) {
-                app.innerHTML = route.render();
-                if (route.init) route.init();
+                app.innerHTML = route.render(state);
+                if (route.init) route.init({ state, updateState });
             } else {
                 app.innerHTML = '<h1>404: Not Found</h1>';
             }
