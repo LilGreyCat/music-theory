@@ -2,6 +2,7 @@
 @import url('./fonts.css');
 @import url('./root-note-menu.css');
 @import url('./mode-menu.css');
+@import url('./scale-displayer.css');
 
 * {
   margin: 0;
@@ -13,6 +14,12 @@ html,
 body {
   width: 100%;
   height: 100%;
+}
+
+label {
+  margin-top: 5px;
+
+  font-size: 1.2rem;
 }
 
 #app {

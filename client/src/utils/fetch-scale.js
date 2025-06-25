@@ -1,3 +1,5 @@
+import { ScaleStep } from "../components/scale-step";
+
 export const fetchScale = async (root, mode) => {
     if (!root || !mode) {
         return;
@@ -9,11 +11,25 @@ export const fetchScale = async (root, mode) => {
     const res = await fetch(`/scale?root=${encodedRoot}&mode=${encodedMode}`);
     const data = await res.json();
 
+    populateScale(data);
+};
+
+const populateScale = (data) => {
+    const label = `
+        <label for="scale menu">
+            <strong>${data.mode}</strong>
+            scale from
+            <strong>${data.root}</strong>
+        </label>
+    `;
+    
     const scale = document.getElementById('scale');
+    
     if (data.notes) {
-        scale.innerHTML = `<strong>${data.mode} scale from ${data.root}:</strong><br>` +
-        data.notes.map(n => `${n.name} <small>(${n.role})</small>`).join(' – ');
+        scale.innerHTML = label + `<div class="scale-container">`
+        + data.notes.map(n => `${ScaleStep.render(n.name, n.role)}`)
+        .join('') + `</div>`;
     } else {
-        scale.textContent = "Could not generate scale.";
+        scale.textContent = "error: Could not generate scale.";
     }
 };

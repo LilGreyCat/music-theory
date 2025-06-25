@@ -1,6 +1,5 @@
 import { RootNoteMenu } from "../components/root-note-menu.js";
 import { ModeMenu } from "../components/mode-menu.js";
-import { ScaleDisplayer } from "../components/scale-displayer.js";
 
 export const ScaleExplorer = {
     render: (state) => `
@@ -8,7 +7,7 @@ export const ScaleExplorer = {
             <h1>Scale Explorer</h1>
             ${RootNoteMenu.render()}
             ${ModeMenu.render(state)}
-            ${ScaleDisplayer.render()}
+            <div class="scale-displayer wrapper" id="scale"></div>
         </div>
     `,
         
