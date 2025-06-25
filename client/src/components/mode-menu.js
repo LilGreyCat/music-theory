@@ -25,6 +25,10 @@ export const ModeMenu = {
     },
 };
 
+/**
+ * Applies the "active" class to the mode menu item matching the given state.
+ * @param {Object} state - The application state.
+ */
 const applyActiveClass = (state) => {
     if (state.mode) {
         document.querySelectorAll('[data-mode]').forEach(el => {
@@ -37,6 +41,11 @@ const applyActiveClass = (state) => {
     }
 };
 
+/**
+ * Handles a click event on the mode menu.
+ * @param {Object} state - The application state.
+ * @param {Function} updateState - A function to update the state.
+ */
 const handleModeMenu = (state, updateState) => {
     document.querySelector('.mode.menu').addEventListener('click', e => {
         if (e.target.className === "mode") {

@@ -27,6 +27,13 @@ export const RootNoteMenu = {
     },
 };
 
+/**
+ * Adds the 'active' class to the element with a data-note attribute matching
+ * the current root note in the state, and removes the 'active' class from
+ * all other elements with a data-note attribute.
+ *
+ * @param {Object} state - The current application state containing the root note.
+ */
 const applyActiveClass = (state) => {
     if (state.root) {
             document.querySelectorAll('[data-note]').forEach(el => {
@@ -39,6 +46,15 @@ const applyActiveClass = (state) => {
         }
 };
 
+/**
+ * Attaches a click event listener to the root note menu. When a note is clicked,
+ * this function updates the state with the selected note, removes the 'active' class 
+ * from all notes and adds it to the clicked note, and fetches the scale for the 
+ * selected root note and the current mode.
+ *
+ * @param {Object} state - The current application state containing root and mode.
+ * @param {Function} updateState - Function to update the application state.
+ */
 const handleRootNoteMenu = (state, updateState) => {
      document.querySelector('.root-note.menu').addEventListener('click', e => {
         if (e.target.className === "note") {
