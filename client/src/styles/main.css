@@ -26,7 +26,45 @@ body {
 .wrapper {
   margin-bottom: 15px;
 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
   border: 2px solid var(--color-border);
   border-radius: 8px;
   overflow: hidden;
+}
+
+.menu {
+  width: 90%;
+  height: 60px;
+
+  margin: 10px;
+    
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5em;
+}
+
+.menu span {
+  cursor: pointer;
+    
+  height: 45px;
+  width: 45px;
+
+  font-family: 'NotoMusic';
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+  display: inline-block;
+  flex-shrink: 0;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+
+  transition: transform 0.2s ease;
 }
