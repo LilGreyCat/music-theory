@@ -20,27 +20,33 @@ export const ModeMenu = {
     `,
 
     init: ({ state, updateState }) => {
-        if (state.mode) {
-            document.querySelectorAll('[data-mode]').forEach(el => {
-                if (el.dataset.mode === state.mode) {
-                    el.classList.add('active');
-                } else {
-                    el.classList.remove('active');
-                }
-            });
-        }
+        applyActiveClass(state);
 
         document.querySelector('.mode.menu')
             .addEventListener('click', e => {
                 if (e.target.className === "mode") {
                     const displayer = document.getElementById('mode-displayer');
                     const modes = document.querySelectorAll('.mode.menu .mode');
+
                     modes.forEach(mode => mode.classList.remove('active'));
                     e.target.classList.add('active');
+                    
                     updateState({ mode: e.target.dataset.mode });
                     displayer.textContent = e.target.dataset.mode;
                     fetchScale(state.root, state.mode);
                 }
             });
     },
+};
+
+const applyActiveClass = (state) => {
+    if (state.mode) {
+        document.querySelectorAll('[data-mode]').forEach(el => {
+            if (el.dataset.mode === state.mode) {
+                el.classList.add('active');
+            } else {
+                el.classList.remove('active');
+            }
+        });
+    }
 };

@@ -22,15 +22,7 @@ export const RootNoteMenu = {
     `,
 
     init: ({ state, updateState }) => {
-        if (state.root) {
-            document.querySelectorAll('[data-note]').forEach(el => {
-                if (el.dataset.note === state.root) {
-                    el.classList.add('active');
-                } else {
-                    el.classList.remove('active');
-                }
-            });
-        }
+        applyActiveClass(state);
 
         document.querySelector('.root-note.menu')
                 .addEventListener('click', e => {
@@ -43,4 +35,16 @@ export const RootNoteMenu = {
             }
         });
     },
+};
+
+const applyActiveClass = (state) => {
+    if (state.root) {
+            document.querySelectorAll('[data-note]').forEach(el => {
+                if (el.dataset.note === state.root) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+        }
 };
