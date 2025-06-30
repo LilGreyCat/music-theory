@@ -1,5 +1,6 @@
 import { RootNoteMenu } from "../components/root-note-menu.js";
 import { ModeMenu } from "../components/mode-menu.js";
+import { fetchScale } from "../utils/fetch-scale.js";
 
 export const ScaleExplorer = {
     render: (state) => `
@@ -12,6 +13,8 @@ export const ScaleExplorer = {
     `,
         
     init: ({ state, updateState }) => {
+        fetchScale(state.root, state.mode);
+
         RootNoteMenu.init({ state, updateState });
         ModeMenu.init({ state, updateState });
   }
