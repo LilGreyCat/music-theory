@@ -9,24 +9,17 @@ import (
 	"github.com/LilGreyCat/music-theory/responses"
 )
 
-// ScaleHandler is an HTTP handler which generates a musical scale based on
-// parameters passed in the query string. The parameters are "root" and "mode".
-// "root" is the root note of the scale, and "mode" determines the formula used
-// to generate the scale. The response is a JSON object with fields "root",
-// "mode", and "notes". "notes" is an array of objects with fields "name" and
-// "role".
+// ScaleHandler handles HTTP requests to generate a musical scale based on the
+// provided root note and mode. It parses the request to extract these parameters,
+// builds the scale using the music package, and responds with the scale in JSON
+// format. In case of errors during parameter parsing or scale building, it responds
+// with an appropriate HTTP error status.
 func ScaleHandler(w http.ResponseWriter, r *http.Request) {
 	params, err := requests.ParseScaleRequest(r)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
-
-	// formula, ok := global.ModeFormulas[params.Mode]
-	// if !ok {
-	// 	http.Error(w, "invalid mode", http.StatusBadRequest)
-	// 	return
-	// }
 
 	scale, err := music.BuildScale(params.Root, params.Mode)
 	if err != nil {

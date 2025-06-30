@@ -12,9 +12,6 @@ var ChromaticFlats = []string{
 	"Gb", "G", "Ab", "A", "Bb", "B",
 }
 
-// Diatonic letter sequence
-var Letters = []string{"C", "D", "E", "F", "G", "A", "B"}
-
 // Mode formulas (semitone offsets from tonic)
 var ModeFormulas = map[string][]int{
 	"Ionian":     {0, 2, 4, 5, 7, 9, 11}, // Major
@@ -24,16 +21,6 @@ var ModeFormulas = map[string][]int{
 	"Mixolydian": {0, 2, 4, 5, 7, 9, 10},
 	"Aeolian":    {0, 2, 3, 5, 7, 8, 10}, // Natural minor
 	"Locrian":    {0, 1, 3, 5, 6, 8, 10},
-}
-
-var ModeOrder = []string{
-	"Ionian",
-	"Dorian",
-	"Phrygian",
-	"Lydian",
-	"Mixolydian",
-	"Aeolian",
-	"Locrian",
 }
 
 var IntervalRoles = []string{
@@ -49,20 +36,4 @@ var IntervalRoles = []string{
 	"Major Sixth",    // 9
 	"Minor Seventh",  // 10
 	"Major Seventh",  // 11
-}
-
-// Enharmonic equivalents
-var Enharmonics = map[string]string{
-	// Full enharmonic map:
-	"C#": "Db", "D#": "Eb",
-	"F#": "Gb", "G#": "Ab",
-	"A#": "Bb", "Db": "C#",
-	"Eb": "D#", "Gb": "F#",
-	"Ab": "G#", "Bb": "A#",
-
-	// Naturals ↔ their rare enharmonics
-	"E": "Fb", "Fb": "E",
-	"F": "E#", "E#": "F",
-	"B": "Cb", "Cb": "B",
-	"C": "B#", "B#": "C",
 }

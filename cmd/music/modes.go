@@ -45,16 +45,13 @@ func buildNotes(notes, roles []string) []models.ScaleNote {
 // note names corresponding to the formula's semitone intervals. If an error
 // occurs while rotating the scale, it returns an error.
 func getNotes(root string, formula []int) ([]string, error) {
-	sharps, err := rotateScale(root, global.ChromaticSharps)
+	res, err := rotateChromatics(root)
 	if err != nil {
 		return nil, fmt.Errorf("error rotating scale: %v", err)
 	}
 
-	flats, err := rotateScale(root, global.ChromaticFlats)
-	if err != nil {
-		return nil, fmt.Errorf("error rotating scale: %v", err)
-	}
-
+	sharps := res[0]
+	flats := res[1]
 	notes := make([]string, len(formula))
 
 	for i, step := range formula {
@@ -99,15 +96,29 @@ func isUsed(note string, scale []string) bool {
 	return false
 }
 
-// rotateScale takes a root note and a chromatic scale and returns a new scale
-// that begins with the given root note. If the root note is not found in the
-// scale, it returns an error.
-func rotateScale(root string, scale []string) ([]string, error) {
-	idx := utils.IndexOf(scale, root)
+// rotateChromatics takes a root note and returns two slices of strings, one for sharp
+// notation and one for flat notation. The slices are rotated so that the root note is
+// the first element in the slice. The rotation is done by slicing the global.ChromaticSharps
+// and global.ChromaticFlats from the index of the root note to the end of the slice and
+// then appending the slice from the start to the index of the root note. If the root
+// note is not found in the chromatic scale, it returns an error.
+func rotateChromatics(root string) ([2][]string, error) {
+	sharps := global.ChromaticSharps
+	flats := global.ChromaticFlats
+	idx := utils.IndexOf(sharps, root)
 
-	if idx != -1 {
-		return append(scale[idx:], scale[:idx]...), nil
+	sharpsScale := make([]string, 0, 12)
+	flatsScale := make([]string, 0, 12)
+
+	if idx == -1 {
+		return [2][]string{sharpsScale, flatsScale}, fmt.Errorf("root note %s not found in chromatic scale", root)
 	}
 
-	return nil, fmt.Errorf("root note %s not found in chromatic scale", root)
+	sharpsScale = append(sharpsScale, sharps[idx:]...)
+	sharpsScale = append(sharpsScale, sharps[:idx]...)
+
+	flatsScale = append(flatsScale, flats[idx:]...)
+	flatsScale = append(flatsScale, flats[:idx]...)
+
+	return [2][]string{sharpsScale, flatsScale}, nil
 }
