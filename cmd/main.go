@@ -22,3 +22,11 @@ func main() {
 		log.Fatalf("Server error: %v", err)
 	}
 }
+
+// import (
+// 	"github.com/LilGreyCat/music-theory/music"
+// )
+
+// func main() {
+// 	music.MockTest("F", "Ionian")
+// }

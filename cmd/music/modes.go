@@ -1,86 +1,113 @@
 package music
 
 import (
-	"strings"
+	"fmt"
+	"unicode/utf8"
 
 	"github.com/LilGreyCat/music-theory/global"
 	"github.com/LilGreyCat/music-theory/models"
 	"github.com/LilGreyCat/music-theory/utils"
 )
 
-// BuildFullScale returns notes with names and interval roles
-func BuildFullScale(root, mode string, formula []int) *models.Scale {
-	chromatic := rotateChromatic(root)
-	if chromatic == nil {
-		return nil
+func BuildScale(root, mode string) (models.Scale, error) {
+	formula, ok := global.ModeFormulas[mode]
+	if !ok {
+		return models.NewScale("", "", nil), fmt.Errorf("invalid mode: %s", mode)
 	}
 
-	rootLetterIndex := getRootLetterIndex(root)
-	if rootLetterIndex == -1 {
-		return nil
-	}
+	notes, _ := getNotes(root, formula)
+	roles, _ := getRoles(formula)
 
-	notes := buildScaleNotes(chromatic, formula, rootLetterIndex)
+	notesArray := buildNotes(notes, roles)
 
-	return &models.Scale{
-		Root:  root,
-		Mode:  mode,
-		Notes: notes,
-	}
+	// Feature to add perfect octaves ?
+	// perfectOctave := models.NewScaleNote(notes[0], "Perfect Octave")
+	// notesArray = append(notesArray, perfectOctave)
+
+	scale := models.NewScale(root, mode, notesArray)
+
+	return scale, nil
 }
 
-// getRootLetterIndex returns the index of the first letter of the root note
-// in the diatonic letter sequence. The root note is converted to uppercase
-// to match the letter sequence. If the letter is not found, it returns -1.
-func getRootLetterIndex(root string) int {
-	rootLetter := strings.ToUpper(string(root[0]))
-	return utils.IndexOf(global.Letters, rootLetter)
+// buildNotes takes two slices, notes and roles, and pairs them up into an array of
+// ScaleNote objects. The resulting array is suitable for use in a Scale object.
+func buildNotes(notes, roles []string) []models.ScaleNote {
+	scaleNotes := make([]models.ScaleNote, len(notes))
+	for i, note := range notes {
+		scaleNotes[i] = models.NewScaleNote(note, roles[i])
+	}
+	return scaleNotes
 }
 
-// buildScaleNotes constructs a slice of ScaleNote objects representing the notes of a scale with a given root and mode.
-// It takes the chromatic scale starting from the root note, a slice of semitone offsets representing the mode's formula,
-// and the index of the root letter in the slice of diatonic letters. It returns the slice of ScaleNote objects.
-func buildScaleNotes(chromatic []string, formula []int, rootLetterIndex int) []models.ScaleNote {
-	notes := make([]models.ScaleNote, len(formula))
+// getNotes generates a sequence of notes based on the given root and formula.
+// It creates the scale using both sharp and flat chromatic scales, ensuring that
+// enharmonic equivalents are handled correctly. The function returns a slice of
+// note names corresponding to the formula's semitone intervals. If an error
+// occurs while rotating the scale, it returns an error.
+func getNotes(root string, formula []int) ([]string, error) {
+	sharps, err := rotateScale(root, global.ChromaticSharps)
+	if err != nil {
+		return nil, fmt.Errorf("error rotating scale: %v", err)
+	}
+
+	flats, err := rotateScale(root, global.ChromaticFlats)
+	if err != nil {
+		return nil, fmt.Errorf("error rotating scale: %v", err)
+	}
+
+	notes := make([]string, len(formula))
 
 	for i, step := range formula {
-		note := chromatic[step%12]
-		expectedLetter := global.Letters[(rootLetterIndex+i)%7]
-		name := correctNoteSpelling(note, expectedLetter)
-		interval := global.IntervalRoles[step%12]
-
-		notes[i] = models.ScaleNote{
-			Name: name,
-			Role: interval,
-		}
-	}
-
-	return notes
-}
-
-// rotateChromatic rotates the chromatic scale starting from root
-func rotateChromatic(root string) []string {
-	idx := utils.IndexOf(global.ChromaticSharps, root)
-	if idx == -1 {
-		if sharp, ok := global.Enharmonics[root]; ok {
-			idx = utils.IndexOf(global.ChromaticSharps, sharp)
-			if idx == -1 {
-				return nil
-			}
+		note := sharps[step%12]
+		if !isUsed(note, notes) {
+			notes[i] = note
 		} else {
-			return nil
+			note = flats[step%12]
+			notes[i] = note
 		}
 	}
-	return append(global.ChromaticSharps[idx:], global.ChromaticSharps[:idx]...)
+
+	return notes, nil
 }
 
-// correctNoteSpelling chooses the proper enharmonic spelling based on the expected letter
-func correctNoteSpelling(note, expectedLetter string) string {
-	if strings.HasPrefix(note, expectedLetter) {
-		return note
+// getRoles returns the interval roles corresponding to the given formula.
+// Each step in the formula represents a semitone interval for which the
+// respective interval role is fetched from the global.IntervalRoles slice.
+// The function returns a slice of interval role names. If an error occurs,
+// it returns an error.
+func getRoles(formula []int) ([]string, error) {
+	roles := make([]string, len(formula))
+	for i, step := range formula {
+		roles[i] = global.IntervalRoles[step]
 	}
-	if alt, ok := global.Enharmonics[note]; ok && strings.HasPrefix(alt, expectedLetter) {
-		return alt
+	return roles, nil
+}
+
+// isUsed checks if a note has been used in the given scale by comparing the
+// first rune of the note with the first rune of each note in the scale. It
+// returns true if the note has been used, false otherwise.
+func isUsed(note string, scale []string) bool {
+	// Decode first rune of `note`
+	rNote, _ := utf8.DecodeRuneInString(note)
+
+	for _, n := range scale {
+		rScale, _ := utf8.DecodeRuneInString(n)
+		if rNote == rScale {
+			return true
+		}
 	}
-	return note
+	return false
+}
+
+// rotateScale takes a root note and a chromatic scale and returns a new scale
+// that begins with the given root note. If the root note is not found in the
+// scale, it returns an error.
+func rotateScale(root string, scale []string) ([]string, error) {
+	idx := utils.IndexOf(scale, root)
+
+	if idx != -1 {
+		return append(scale[idx:], scale[:idx]...), nil
+	}
+
+	return nil, fmt.Errorf("root note %s not found in chromatic scale", root)
 }

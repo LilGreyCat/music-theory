@@ -4,7 +4,6 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/LilGreyCat/music-theory/global"
 	"github.com/LilGreyCat/music-theory/music"
 	"github.com/LilGreyCat/music-theory/requests"
 	"github.com/LilGreyCat/music-theory/responses"
@@ -23,19 +22,19 @@ func ScaleHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	formula, ok := global.ModeFormulas[params.Mode]
-	if !ok {
-		http.Error(w, "invalid mode", http.StatusBadRequest)
-		return
-	}
+	// formula, ok := global.ModeFormulas[params.Mode]
+	// if !ok {
+	// 	http.Error(w, "invalid mode", http.StatusBadRequest)
+	// 	return
+	// }
 
-	scale := music.BuildFullScale(params.Root, params.Mode, formula)
-	if scale == nil {
+	scale, err := music.BuildScale(params.Root, params.Mode)
+	if err != nil {
 		http.Error(w, "invalid root", http.StatusBadRequest)
 		return
 	}
 
-	if err := responses.WriteJSON(w, scale); err != nil {
+	if err := responses.WriteJSON(w, &scale); err != nil {
 		log.Println("json response error:", err)
 		http.Error(w, "internal error", http.StatusInternalServerError)
 	}
