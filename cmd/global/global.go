@@ -16,35 +16,35 @@ var ChromaticFlats = []string{
 // It includes common alternatives like E# or Cb so that functions can
 // resolve any valid spelling to a chromatic position.
 var ChromaticIndex = map[string]int{
-	"C": 0, "B#": 0,
-	"C#": 1, "Db": 1,
-	"D":  2,
-	"D#": 3, "Eb": 3,
-	"E": 4, "Fb": 4,
-	"F": 5, "E#": 5,
-	"F#": 6, "Gb": 6,
-	"G":  7,
+	"C": 0, "B#": 0, "Dbb": 0,
+	"C#": 1, "Db": 1, "B##": 1,
+	"D": 2, "C##": 2, "Ebb": 2,
+	"D#": 3, "Eb": 3, "Fbb": 3,
+	"E": 4, "Fb": 4, "D##": 4,
+	"F": 5, "E#": 5, "Gbb": 5,
+	"F#": 6, "Gb": 6, "E##": 6,
+	"G": 7, "F##": 7, "Abb": 7,
 	"G#": 8, "Ab": 8,
-	"A":  9,
-	"A#": 10, "Bb": 10,
-	"B": 11, "Cb": 11,
+	"A": 9, "G##": 9, "Bbb": 9,
+	"A#": 10, "Bb": 10, "Cbb": 10,
+	"B": 11, "Cb": 11, "A##": 11,
 }
 
 // ChromaticSpellings groups all spellings for a given semitone index. The index
 // value corresponds to a position in the chromatic scale where 0 == C.
 var ChromaticSpellings = map[int][]string{
-	0:  {"C", "B#"},
-	1:  {"C#", "Db"},
-	2:  {"D"},
-	3:  {"D#", "Eb"},
-	4:  {"E", "Fb"},
-	5:  {"F", "E#"},
-	6:  {"F#", "Gb"},
-	7:  {"G"},
+	0:  {"C", "B#", "Dbb"},
+	1:  {"C#", "Db", "B##"},
+	2:  {"D", "C##", "Ebb"},
+	3:  {"D#", "Eb", "Fbb"},
+	4:  {"E", "Fb", "D##"},
+	5:  {"F", "E#", "Gbb"},
+	6:  {"F#", "Gb", "E##"},
+	7:  {"G", "F##", "Abb"},
 	8:  {"G#", "Ab"},
-	9:  {"A"},
-	10: {"A#", "Bb"},
-	11: {"B", "Cb"},
+	9:  {"A", "G##", "Bbb"},
+	10: {"A#", "Bb", "Cbb"},
+	11: {"B", "Cb", "A##"},
 }
 
 // Mode formulas (semitone offsets from tonic)
