@@ -12,6 +12,41 @@ var ChromaticFlats = []string{
 	"Gb", "G", "Ab", "A", "Bb", "B",
 }
 
+// ChromaticIndex maps enharmonic spellings to their semitone index.
+// It includes common alternatives like E# or Cb so that functions can
+// resolve any valid spelling to a chromatic position.
+var ChromaticIndex = map[string]int{
+	"C": 0, "B#": 0,
+	"C#": 1, "Db": 1,
+	"D":  2,
+	"D#": 3, "Eb": 3,
+	"E": 4, "Fb": 4,
+	"F": 5, "E#": 5,
+	"F#": 6, "Gb": 6,
+	"G":  7,
+	"G#": 8, "Ab": 8,
+	"A":  9,
+	"A#": 10, "Bb": 10,
+	"B": 11, "Cb": 11,
+}
+
+// ChromaticSpellings groups all spellings for a given semitone index. The index
+// value corresponds to a position in the chromatic scale where 0 == C.
+var ChromaticSpellings = map[int][]string{
+	0:  {"C", "B#"},
+	1:  {"C#", "Db"},
+	2:  {"D"},
+	3:  {"D#", "Eb"},
+	4:  {"E", "Fb"},
+	5:  {"F", "E#"},
+	6:  {"F#", "Gb"},
+	7:  {"G"},
+	8:  {"G#", "Ab"},
+	9:  {"A"},
+	10: {"A#", "Bb"},
+	11: {"B", "Cb"},
+}
+
 // Mode formulas (semitone offsets from tonic)
 var ModeFormulas = map[string][]int{
 	"Ionian":     {0, 2, 4, 5, 7, 9, 11}, // Major

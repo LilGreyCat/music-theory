@@ -2,6 +2,7 @@ package music
 
 import (
 	"fmt"
+	"strings"
 	"unicode/utf8"
 
 	"github.com/LilGreyCat/music-theory/global"
@@ -29,6 +30,20 @@ func BuildScale(root, mode string) (models.Scale, error) {
 	return scale, nil
 }
 
+// getLetterSequence rotates the sequence of musical letters so that it begins
+// with the letter of the provided root note. The root letter is determined by
+// the first rune of the string.
+func getLetterSequence(root string) []string {
+	letters := []string{"A", "B", "C", "D", "E", "F", "G"}
+	r, _ := utf8.DecodeRuneInString(root)
+	rootLetter := string(r)
+	idx := utils.IndexOf(letters, rootLetter)
+	if idx == -1 {
+		return letters
+	}
+	return append(letters[idx:], letters[:idx]...)
+}
+
 // buildNotes takes two slices, notes and roles, and pairs them up into an array of
 // ScaleNote objects. The resulting array is suitable for use in a Scale object.
 func buildNotes(notes, roles []string) []models.ScaleNote {
@@ -54,17 +69,47 @@ func getNotes(root string, formula []int) ([]string, error) {
 	flats := res[1]
 	notes := make([]string, len(formula))
 
+	rootIdx, ok := global.ChromaticIndex[root]
+	if !ok {
+		return nil, fmt.Errorf("root note %s not recognized", root)
+	}
+
+	letters := getLetterSequence(root)
+
 	for i, step := range formula {
+		expectedLetter := letters[i%len(letters)]
+		absIndex := (rootIdx + step) % 12
+
+		if note, ok := findSpelling(expectedLetter, absIndex); ok {
+			notes[i] = note
+			continue
+		}
+
 		note := sharps[step%12]
 		if !isUsed(note, notes) {
 			notes[i] = note
 		} else {
-			note = flats[step%12]
-			notes[i] = note
+			notes[i] = flats[step%12]
 		}
 	}
 
 	return notes, nil
+}
+
+// findSpelling searches for a note spelling that matches the provided letter
+// and semitone index. It consults the global.ChromaticSpellings map and returns
+// the matching note along with a boolean indicating success.
+func findSpelling(letter string, idx int) (string, bool) {
+	spellings, ok := global.ChromaticSpellings[idx]
+	if !ok {
+		return "", false
+	}
+	for _, note := range spellings {
+		if strings.HasPrefix(note, letter) {
+			return note, true
+		}
+	}
+	return "", false
 }
 
 // getRoles returns the interval roles corresponding to the given formula.
@@ -105,14 +150,14 @@ func isUsed(note string, scale []string) bool {
 func rotateChromatics(root string) ([2][]string, error) {
 	sharps := global.ChromaticSharps
 	flats := global.ChromaticFlats
-	idx := utils.IndexOf(sharps, root)
+
+	idx, ok := global.ChromaticIndex[root]
+	if !ok {
+		return [2][]string{{}, {}}, fmt.Errorf("root note %s not found in chromatic scale", root)
+	}
 
 	sharpsScale := make([]string, 0, 12)
 	flatsScale := make([]string, 0, 12)
-
-	if idx == -1 {
-		return [2][]string{sharpsScale, flatsScale}, fmt.Errorf("root note %s not found in chromatic scale", root)
-	}
 
 	sharpsScale = append(sharpsScale, sharps[idx:]...)
 	sharpsScale = append(sharpsScale, sharps[:idx]...)
