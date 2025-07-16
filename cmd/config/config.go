@@ -14,7 +14,7 @@ type Config struct {
 func LoadConfig() *Config {
 	err := godotenv.Load()
 	if err != nil {
-		log.Fatalf("Error loading .env file: %v", err)
+		log.Println("No .env file found; using default values or OS environment")
 	}
 
 	config := &Config{
