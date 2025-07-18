@@ -6,7 +6,7 @@ type Props = {
   onToggleTool: (tool: string) => void;
 };
 
-export const DesktopMenu = ({ visibleTools, onToggleTool }: Props) => {
+export const DesktopMenu = ({ visibleTools = [], onToggleTool }: Props) => {
    return (
     <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" }, gap: 1 }}>
       {pages.map((page) => (
@@ -14,7 +14,7 @@ export const DesktopMenu = ({ visibleTools, onToggleTool }: Props) => {
           key={page}
           onClick={() => onToggleTool(page)}
           variant={visibleTools.includes(page) ? "contained" : "outlined"}
-          color="primary"
+          color="secondary"
           sx={{ my: 2 }}
         >
           {page.charAt(0).toUpperCase() + page.slice(1)}
