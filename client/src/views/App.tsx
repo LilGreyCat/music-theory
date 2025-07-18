@@ -1,9 +1,8 @@
-import { Header } from "./Header";
-
+import { ResponsiveAppBar } from "../components/AppBar/ResponsiveAppBar";
 function App() {
     return (
         <>
-          <Header />
+          <ResponsiveAppBar />
         </>
     );
 }
