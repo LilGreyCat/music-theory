@@ -1,4 +1,4 @@
-import { ResponsiveAppBar } from "../components/AppBar/ResponsiveAppBar";
+import { ResponsiveAppBar } from "../components/AppBar";
 function App() {
     return (
         <>
