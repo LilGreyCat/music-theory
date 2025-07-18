@@ -59,7 +59,7 @@ var ModeFormulas = map[string][]int{
 }
 
 var IntervalRoles = []string{
-	"Perfect Unison", // 0
+	"Root",           // 0
 	"Minor Second",   // 1
 	"Major Second",   // 2
 	"Minor Third",    // 3
