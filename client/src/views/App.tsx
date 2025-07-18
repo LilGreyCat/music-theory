@@ -1,10 +1,7 @@
-import { ResponsiveAppBar } from "../components/AppBar";
-function App() {
-    return (
-        <>
-          <ResponsiveAppBar />
-        </>
-    );
-}
+import { AppRoutes } from "../routes";
+
+const App = () => {
+    return <AppRoutes />;
+};
 
 export default App

@@ -2,19 +2,22 @@ import { Box, Button } from "@mui/material";
 import { pages } from "./navPages";
 
 type Props = {
-  onClose: () => void;
+  visibleTools: string[];
+  onToggleTool: (tool: string) => void;
 };
 
-export const DesktopMenu = ({ onClose }: Props) => {
-  return (
-    <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" } }}>
+export const DesktopMenu = ({ visibleTools, onToggleTool }: Props) => {
+   return (
+    <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" }, gap: 1 }}>
       {pages.map((page) => (
         <Button
           key={page}
-          onClick={onClose}
-          sx={{ my: 2, color: "white", display: "block" }}
+          onClick={() => onToggleTool(page)}
+          variant={visibleTools.includes(page) ? "contained" : "outlined"}
+          color="primary"
+          sx={{ my: 2 }}
         >
-          {page}
+          {page.charAt(0).toUpperCase() + page.slice(1)}
         </Button>
       ))}
     </Box>

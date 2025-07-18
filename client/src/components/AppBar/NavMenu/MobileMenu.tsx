@@ -11,8 +11,10 @@ import { pages } from "./navPages.ts";
 type Props = {
   isOpen: boolean;
   anchorEl: HTMLElement | null;
-  onOpen: (event: React.MouseEvent<HTMLElement>) => void;
+  onOpen: (e: React.MouseEvent<HTMLElement>) => void;
   onClose: () => void;
+  visibleTools: string[];
+  onToggleTool: (tool: string) => void;
 };
 
 export const MobileMenu =({ isOpen, anchorEl, onOpen, onClose }: Props) => {

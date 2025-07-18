@@ -3,13 +3,22 @@ import { AppLogo } from "./AppLogo/index";
 import { NavMenu } from "./NavMenu/index";
 import { UserMenu } from "./UserMenu/index";
 
-export function ResponsiveAppBar() {
+type ResponsiveAppBarProps = {
+  visibleTools: string[];
+  onToggleTool: (tool: string) => void;
+};
+
+export const ResponsiveAppBar = (
+  { visibleTools, onToggleTool }: ResponsiveAppBarProps) => {
   return (
     <AppBar position="static">
       <Container maxWidth="xl">
         <Toolbar disableGutters>
           <AppLogo />
-          <NavMenu />
+          <NavMenu 
+            visibleTools={visibleTools}
+            onToggleTool={onToggleTool}
+          />
           <AppLogo mobile />
           <UserMenu />
         </Toolbar>
