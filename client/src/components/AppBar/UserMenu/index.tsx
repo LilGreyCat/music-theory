@@ -14,7 +14,7 @@ export const UserMenu = () => {
   return (
     <Box sx={{ flexGrow: 0 }}>
       <Tooltip title="Open settings">
-        <IconButton onClick={(e) => setAnchorEl(e.currentTarget)} sx={{ p: 0 }}>
+        <IconButton aria-label="Open user menu" onClick={(e) => setAnchorEl(e.currentTarget)} sx={{ p: 0 }}>
           <Avatar alt="User" src="/static/images/avatar/2.jpg" />
         </IconButton>
       </Tooltip>
