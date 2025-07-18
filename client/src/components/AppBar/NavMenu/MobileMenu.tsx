@@ -17,7 +17,22 @@ type Props = {
   onToggleTool: (tool: string) => void;
 };
 
-export const MobileMenu =({ isOpen, anchorEl, onOpen, onClose }: Props) => {
+export const MobileMenu = ({
+  isOpen,
+  anchorEl,
+  onOpen,
+  onClose,
+  visibleTools,
+onToggleTool
+}: Props) => {
+
+  const handleSelect = (tool: string) => {
+    if (!visibleTools.includes(tool)) {
+      onToggleTool(tool);
+    }
+    onClose();
+  }
+
   return (
     <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
       <IconButton size="large" onClick={onOpen} color="inherit">
@@ -31,8 +46,14 @@ export const MobileMenu =({ isOpen, anchorEl, onOpen, onClose }: Props) => {
         transformOrigin={{ vertical: "top", horizontal: "left" }}
       >
         {pages.map((page) => (
-          <MenuItem key={page} onClick={onClose}>
-            <Typography textAlign="center">{page}</Typography>
+          <MenuItem
+            key={page}
+            selected={visibleTools.includes(page)}
+            onClick={() => handleSelect(page)}
+          >
+            <Typography textAlign="center">
+              {page.charAt(0).toUpperCase() + page.slice(1)}
+            </Typography>
           </MenuItem>
         ))}
       </Menu>

@@ -11,7 +11,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <ThemeProvider theme={theme}>
-        <CssBaseline /> {/* Reset background + text colors */}
+        <CssBaseline />
         <App />
       </ThemeProvider>
     </BrowserRouter>
