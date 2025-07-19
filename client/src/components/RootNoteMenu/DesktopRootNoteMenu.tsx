@@ -13,7 +13,7 @@ export const DesktopRootNoteMenu: React.FC<DesktopRootNoteMenuProps> = ({ root, 
     <Box
       sx={{
         m: 2,
-        p: 2,
+        p: 2.5,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -25,7 +25,7 @@ export const DesktopRootNoteMenu: React.FC<DesktopRootNoteMenuProps> = ({ root, 
         boxShadow: 1,
       }}
     >
-      <Typography variant="subtitle1" component="label" sx={{ fontWeight: 'bold' }}>
+      <Typography variant="subtitle1" component="label" sx={{ fontWeight: 'bold', mb: 1.5 }}>
         Pick a <strong>root note</strong>
       </Typography>
 
@@ -60,7 +60,7 @@ export const DesktopRootNoteMenu: React.FC<DesktopRootNoteMenuProps> = ({ root, 
                 color: noteColor,
 
                 // background for the active note
-                bgcolor: isActive ? 'inherit' : 'background.default',
+                bgcolor: isActive ? 'action.hover' : 'background.default',
                 transform: isActive ? 'scale(1.2)' : 'scale(1)',
 
                 // hover state
