@@ -25,7 +25,7 @@ const lightPalette = {
 const darkPalette = {
   mode: "dark" as const,
   primary: {
-    main: "#90CAF9",
+    main: "#0bc55f",
     contrastText: "#121212",
   },
   secondary: {
