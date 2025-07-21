@@ -1,9 +1,8 @@
-import React from 'react';
 import { Box, Typography, Stack } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
 import { NOTES, COLORS } from './constants';
 import { useQueryParam } from '../../hooks/useQueryParam';
-import { NoteButton } from './NoteButton/DesktopNoteButton';
+import { DesktopNoteButton } from './NoteButton/DesktopNoteButton';
 
 const TOOL_NAME = 'Scales';
 
@@ -40,7 +39,7 @@ export const DesktopRootNoteMenu: React.FC = () => {
       >
         {NOTES.map((note, idx) => {
           return (
-            <NoteButton
+            <DesktopNoteButton
               key={note}
               note={note}
               isActive={note === root}

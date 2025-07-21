@@ -27,7 +27,7 @@ const getNoteButtonSx = (active: boolean, color: string): SxProps<Theme> => ({
   },
 });
 
-export const NoteButton: React.FC<NoteButtonProps> = ({ note, isActive, onSelect, color }) => (
+export const DesktopNoteButton: React.FC<NoteButtonProps> = ({ note, isActive, onSelect, color }) => (
   <Button
     size="small"
     variant={isActive ? 'contained' : 'outlined'}
