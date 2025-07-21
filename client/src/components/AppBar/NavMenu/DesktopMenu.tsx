@@ -1,14 +1,23 @@
 import { Box, Button } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material";
 import { pages } from "./navPages";
 
-type Props = {
+interface Props {
   visibleTools: string[];
   onToggleTool: (tool: string) => void;
 };
 
-export const DesktopMenu = ({ visibleTools = [], onToggleTool }: Props) => {
+const boxSx: SxProps<Theme> = {
+  flexGrow: 1,
+  display: { xs: "none", md: "flex" },
+  gap: 1
+};
+
+export const DesktopMenu: React.FC<Props> = (
+  { visibleTools = [], onToggleTool }
+) => {
    return (
-    <Box sx={{ flexGrow: 1, display: { xs: "none", md: "flex" }, gap: 1 }}>
+    <Box sx={boxSx}>
       {pages.map((page) => (
         <Button
           key={page}
@@ -22,4 +31,4 @@ export const DesktopMenu = ({ visibleTools = [], onToggleTool }: Props) => {
       ))}
     </Box>
   );
-}
+};

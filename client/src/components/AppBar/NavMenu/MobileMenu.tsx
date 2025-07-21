@@ -1,14 +1,9 @@
-import {
-  Box,
-  IconButton,
-  Menu,
-  MenuItem,
-  Typography,
-} from "@mui/material";
+import { Box, IconButton, Menu, MenuItem, Typography } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import { pages } from "./navPages.ts";
 
-type Props = {
+interface Props {
   isOpen: boolean;
   anchorEl: HTMLElement | null;
   onOpen: (e: React.MouseEvent<HTMLElement>) => void;
@@ -17,14 +12,20 @@ type Props = {
   onToggleTool: (tool: string) => void;
 };
 
-export const MobileMenu = ({
+const boxSx: SxProps<Theme> = {
+  flexGrow: 1,
+  display: { xs: "flex", md: "none" },
+};
+
+export const MobileMenu: React.FC<Props> = (
+  {
   isOpen,
   anchorEl,
   onOpen,
   onClose,
   visibleTools,
 onToggleTool
-}: Props) => {
+}) => {
 
   const handleSelect = (tool: string) => {
     if (!visibleTools.includes(tool)) {
@@ -34,10 +35,11 @@ onToggleTool
   }
 
   return (
-    <Box sx={{ flexGrow: 1, display: { xs: "flex", md: "none" } }}>
+    <Box sx={boxSx}>
       <IconButton size="large" onClick={onOpen} color="inherit">
         <MenuIcon />
       </IconButton>
+      
       <Menu
         anchorEl={anchorEl}
         open={isOpen}

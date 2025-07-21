@@ -1,6 +1,17 @@
 import { Link } from "react-router-dom";
 import { Typography } from "@mui/material";
 import type { AppLogoProps } from "./types";
+import type { SxProps, Theme } from "@mui/material";
+
+const getSx = (mobile: boolean): SxProps<Theme> => ({
+    display: { xs: mobile ? "flex" : "none", md: !mobile ? "flex" : "none" },
+    fontFamily: "monospace",
+    fontWeight: 700,
+    letterSpacing: ".3rem",
+    color: "inherit",
+    textDecoration: "none",
+  }
+);
 
 export const LogoLabel = ({ mobile = false }: AppLogoProps) => (
   <Typography
@@ -8,15 +19,7 @@ export const LogoLabel = ({ mobile = false }: AppLogoProps) => (
     noWrap
     component={Link}
     to="/"
-    sx={{
-      marginRight: 2,
-      display: { xs: mobile ? "flex" : "none", md: !mobile ? "flex" : "none" },
-      fontFamily: "monospace",
-      fontWeight: 700,
-      letterSpacing: ".3rem",
-      color: "inherit",
-      textDecoration: "none",
-    }}
+    sx={getSx(mobile)}
   >
     MUSEY
   </Typography>

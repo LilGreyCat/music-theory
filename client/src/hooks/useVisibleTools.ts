@@ -1,77 +1,97 @@
-// src/hooks/useVisibleTools.ts
-import { useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { useMediaQuery, useTheme } from '@mui/material';
+import { useCallback } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { useMediaQuery, useTheme } from '@mui/material'
 
-/** Parse a “tool” entry like "Scales+Root=C" -> { name: "Scales", params: { Root: "C" } } */
-const parseToolEntry = (entry: string) => {
-  const [name, ...parts] = entry.split('+');
-  const params: Record<string, string> = {};
-  parts.forEach(p => {
-    const [k, v] = p.split('=');
-    if (k && v) params[k] = v;
-  });
-  return { name, params };
-}
+type ToolEntry = { name: string; params: Record<string,string> }
 
-/** Serialize back to "Scales+Root=C" */
-const serializeToolEntry = ({ name, params }: { name: string; params: Record<string,string> }) => {
-  const parts = [name, ...Object.entries(params).map(([k,v]) => `${k}=${v}`)];
-  return parts.join('+');
-}
-
-/** Copy all non-tool search params into a fresh URLSearchParams */
-const copyNonToolParams = (src: URLSearchParams) => {
-  const dest = new URLSearchParams();
-  for (const [k, v] of src.entries()) {
-    if (k !== 'tool') dest.append(k, v);
+// --- Helpers ------------------------------------------------------------
+/** Parse "tool=Name+key=val+..." into a structured ToolEntry */
+const parseToolEntry = (entry: string): ToolEntry => {
+  const [name, ...pairs] = entry.split('+')
+  const params: Record<string,string> = {}
+  for (const pair of pairs) {
+    const [key, val] = pair.split('=')
+    if (key && val) params[key] = val
   }
-  return dest;
+  return { name, params }
 }
 
+/** Serialize a ToolEntry back to "Name+key=val+..." */
+const serializeToolEntry = ({ name, params }: ToolEntry): string => {
+  const segments = [name]
+  for (const [key, val] of Object.entries(params)) {
+    segments.push(`${key}=${val}`)
+  }
+  return segments.join('+')
+}
+
+/** Copy all URL search params except those with key 'tool' */
+const copyNonToolParams = (src: URLSearchParams): URLSearchParams => {
+  const dst = new URLSearchParams()
+  for (const [key, val] of src.entries()) {
+    if (key !== 'tool') dst.append(key, val)
+  }
+  return dst
+}
+
+// --- Hook ---------------------------------------------------------------
+/**
+ * Manage visibility of music tool panels and per-tool settings via URL query params.
+ * - `?tool=Scales&tool=Chords` controls which tools are visible
+ * - `?tool=Scales+Root=C` encodes per-tool parameters
+ * - Mobile mode replaces list; desktop toggles individual tools
+ */
 export const useVisibleTools = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const theme    = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+  const [searchParams, setSearchParams] = useSearchParams()
+  const theme    = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('md'))
 
-  // 1. Read & parse all tool entries
-  const rawToolEntries  = searchParams.getAll('tool');
-  const toolEntries     = rawToolEntries.map(parseToolEntry);
-  const visibleTools    = toolEntries.map(e => e.name);
+  // Read and parse all `tool=` entries from URL
+  const rawEntries  = searchParams.getAll('tool')
+  const entries     = rawEntries.map(parseToolEntry)
+  const visibleTools = entries.map(e => e.name)
 
-  // 2. Toggle a tool on/off
+  /** Toggle a tool on/off in the `tool` list */
   const toggleTool = useCallback((tool: string) => {
-    const nextToolNames = isMobile
+    const nextNames = isMobile
       ? [tool]
       : visibleTools.includes(tool)
-        ? visibleTools.filter(t => t !== tool)
-        : [...visibleTools, tool];
+        ? visibleTools.filter(n => n !== tool)
+        : [...visibleTools, tool]
 
-    // build fresh search params
-    const params = copyNonToolParams(searchParams);
-    nextToolNames.forEach(name => params.append('tool', name));
+    const params = copyNonToolParams(searchParams)
+    nextNames.forEach(name => params.append('tool', name))
+    setSearchParams(params)
+  }, [isMobile, visibleTools, searchParams, setSearchParams])
 
-    setSearchParams(params);
-  }, [isMobile, visibleTools, searchParams, setSearchParams]);
+  /** Set or update parameters for a specific tool entry */
+  const setToolParams = useCallback((
+    tool: string,
+    newParams: Record<string,string>
+  ) => {
+    const params = copyNonToolParams(searchParams)
 
-  // 3. Inject or update params for a specific tool
-  const setToolParams = useCallback((tool: string, newParams: Record<string,string>) => {
-    // start with non-tool params
-    const params = copyNonToolParams(searchParams);
-
-    // update or append the tool entry
-    const updatedEntries = toolEntries.map(entry =>
-      entry.name === tool
-        ? serializeToolEntry({ name: tool, params: { ...entry.params, ...newParams } })
-        : serializeToolEntry(entry)
-    );
-    if (!visibleTools.includes(tool)) {
-      updatedEntries.push(serializeToolEntry({ name: tool, params: newParams }));
+    // Merge or add tool entry with new parameters
+    const updated: string[] = []
+    let found = false
+    for (const entry of entries) {
+      if (entry.name === tool) {
+        // merge existing + new
+        const merged = { ...entry.params, ...newParams }
+        updated.push(serializeToolEntry({ name: tool, params: merged }))
+        found = true
+      } else {
+        updated.push(serializeToolEntry(entry))
+      }
+    }
+    if (!found) {
+      updated.push(serializeToolEntry({ name: tool, params: newParams }))
     }
 
-    updatedEntries.forEach(e => params.append('tool', e));
-    setSearchParams(params);
-  }, [searchParams, setSearchParams, toolEntries, visibleTools]);
+    // Write back tool entries
+    updated.forEach(e => params.append('tool', e))
+    setSearchParams(params)
+  }, [entries, searchParams, setSearchParams])
 
-  return { visibleTools, toggleTool, setToolParams };
+  return { visibleTools, toggleTool, setToolParams }
 }

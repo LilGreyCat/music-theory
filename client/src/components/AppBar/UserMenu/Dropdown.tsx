@@ -1,13 +1,15 @@
 import { Menu, MenuItem } from "@mui/material";
 import { settings } from "./settings";
 
-type Props = {
+interface Props {
   anchorEl: HTMLElement | null;
   isOpen: boolean;
   onClose: () => void;
 };
 
-export const UserMenuDropdown = ({ anchorEl, isOpen, onClose }: Props) => {
+export const UserMenuDropdown: React.FC<Props> = (
+  { anchorEl, isOpen, onClose }
+) => {
   return (
     <Menu
       anchorEl={anchorEl}
