@@ -1,40 +1,32 @@
-// src/components/RootNoteMenu.tsx
 import React from 'react';
 import { Box, Typography, Stack, Button } from '@mui/material';
 import { NOTES, COLORS } from './constants';
+import { useQueryParam } from '../../hooks/useQueryParam';
 
-interface DesktopRootNoteMenuProps {
-  root: string;
-  onChange: (newRoot: string) => void;
-}
+const TOOL_NAME = 'Scales';
 
-export const DesktopRootNoteMenu: React.FC<DesktopRootNoteMenuProps> = ({ root, onChange }) => {
+export const DesktopRootNoteMenu: React.FC = () => {
+  // Use a separate query param per tool to preserve state when toggling other tools
+  const [root, setRoot] = useQueryParam(`root_${TOOL_NAME}`);
+
   return (
     <Box
       sx={{
-        m: 2,
+        m: 1,
         p: 2.5,
-        display: 'flex',
+        display: { xs: 'none', md: 'flex' },
         flexDirection: 'column',
         alignItems: 'center',
-        bgcolor: 'background.paper',
-        border: "2px solid",
-        borderColor: 'divider',
-        borderRadius: "8px",
         overflow: 'hidden',
-        boxShadow: 1,
+        borderBottom: '1px solid',
+        borderColor: 'divider',
       }}
     >
       <Typography variant="subtitle1" component="label" sx={{ fontWeight: 'bold', mb: 1.5 }}>
         Pick a <strong>root note</strong>
       </Typography>
 
-      <Stack
-        direction="row"
-        flexWrap="wrap"
-        spacing={2}
-        sx={{ mt: 1 }}
-      >
+      <Stack direction="row" flexWrap="wrap" spacing={2} sx={{ mt: 1 }}>
         {NOTES.map((note, idx) => {
           const isActive = note === root;
           const noteColor = COLORS[idx];
@@ -44,7 +36,7 @@ export const DesktopRootNoteMenu: React.FC<DesktopRootNoteMenuProps> = ({ root, 
               key={note}
               size="small"
               variant={isActive ? 'contained' : 'outlined'}
-              onClick={() => onChange(note)}
+              onClick={() => setRoot(note)}
               sx={{
                 minWidth: 50,
                 aspectRatio: 1,
@@ -57,9 +49,11 @@ export const DesktopRootNoteMenu: React.FC<DesktopRootNoteMenuProps> = ({ root, 
                 borderWidth: isActive ? 2 : 1,
                 borderStyle: 'solid',
                 borderColor: 'inherit',
+
+                // note color
                 color: noteColor,
 
-                // background for the active note
+                // background & transform for active
                 bgcolor: isActive ? 'action.hover' : 'background.paper',
                 transform: isActive ? 'scale(1.2)' : 'scale(1)',
 
