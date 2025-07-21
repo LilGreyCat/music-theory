@@ -56,11 +56,11 @@ export const DesktopRootNoteMenu: React.FC<DesktopRootNoteMenuProps> = ({ root, 
                 // border
                 borderWidth: isActive ? 2 : 1,
                 borderStyle: 'solid',
-                borderColor: 'divider',
+                borderColor: 'inherit',
                 color: noteColor,
 
                 // background for the active note
-                bgcolor: isActive ? 'action.hover' : 'background.default',
+                bgcolor: isActive ? 'action.hover' : 'background.paper',
                 transform: isActive ? 'scale(1.2)' : 'scale(1)',
 
                 // hover state

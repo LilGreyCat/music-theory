@@ -13,6 +13,7 @@ const lightPalette = {
   background: {
     default: "#FFFFFF",
     paper: "#F5F5F5",
+    tertiary: "#E0E0E0",
   },
   text: {
     primary: "#212121",
@@ -35,6 +36,7 @@ const darkPalette = {
   background: {
     default: "#121212",
     paper: "#1E1E1E",
+    tertiary: "#333333",
   },
   text: {
     primary: "#E0E0E0",

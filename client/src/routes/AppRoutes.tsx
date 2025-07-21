@@ -14,10 +14,9 @@ export const WorkspaceLayout = () => {
         visibleTools={visibleTools}
         onToggleTool={toggleTool}
       />
-      <Scales />
       <main>
-        {/* {visible.includes("scales") && <ScalesView />}
-        {visible.includes("chords") && <ChordsView />}
+        {visibleTools.includes("Scales") && <Scales />}
+        {/*{visible.includes("chords") && <ChordsView />}
         {visible.includes("intervals") && <IntervalsView />} */}
       </main>
     </>
