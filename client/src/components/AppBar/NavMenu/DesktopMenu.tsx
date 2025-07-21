@@ -10,7 +10,8 @@ interface Props {
 const boxSx: SxProps<Theme> = {
   flexGrow: 1,
   display: { xs: "none", md: "flex" },
-  gap: 1
+  gap: 1,
+  pl: 1,
 };
 
 export const DesktopMenu: React.FC<Props> = (
