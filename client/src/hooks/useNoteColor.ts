@@ -1,4 +1,5 @@
 import { useTheme } from '@mui/material/styles'
+import { COLORS, NOTES } from '../components/RootNoteMenu/constants'
 import { useMemo } from 'react'
 
 /**
@@ -15,20 +16,3 @@ export function useNoteColor(root: string) {
       : theme.palette.text.secondary
   }, [root, theme.palette.text.secondary])
 };
-
-const NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-
-const COLORS = [
-    "hsl(0, 80%, 60%);",
-    "hsl(30, 80%, 60%);",
-    "hsl(60, 80%, 60%);",
-    "hsl(90, 80%, 60%);",
-    "hsl(120, 80%, 60%);",
-    "hsl(150, 80%, 60%);",
-    "hsl(180, 80%, 60%);",
-    "hsl(210, 80%, 60%);",
-    "hsl(240, 80%, 60%);",
-    "hsl(270, 80%, 60%);",
-    "hsl(300, 80%, 60%);",
-    "hsl(330, 80%, 60%);",
-];

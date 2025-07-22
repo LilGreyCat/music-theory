@@ -7,6 +7,7 @@ import {
 } from '@mui/material'
 import type { SelectChangeEvent } from '@mui/material'
 import { NOTES, COLORS } from '../constants'
+import { useNoteColor } from '../../../hooks/useNoteColor'
 
 interface MobileRootNoteFormProps {
     root: string
@@ -15,7 +16,7 @@ interface MobileRootNoteFormProps {
 }
 
 export const MobileRootNoteForm: React.FC<MobileRootNoteFormProps> = (
-    {root, color, setRoot}
+    {root, setRoot}
 ) => {
     const handleChange = (event: SelectChangeEvent<string>) => {
         const value = event.target.value
@@ -31,7 +32,7 @@ export const MobileRootNoteForm: React.FC<MobileRootNoteFormProps> = (
             value={root}
             onChange={handleChange}
             input={<OutlinedInput label="Root" />}
-            sx={{ color: color }}
+            sx={{ color: useNoteColor(root) }}
           >
             {NOTES.map((note, idx) => (
               <MenuItem
