@@ -5,6 +5,8 @@ import { RootNoteMenu } from '../../components/RootNoteMenu';
 const boxSx: SxProps<Theme> = {
   p: 2,
   m: 2,
+  display: 'flex',
+  flexDirection: 'column',
   bgcolor: 'background.paper',
   border: '2px solid',
   borderColor: 'divider',

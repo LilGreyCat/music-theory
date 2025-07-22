@@ -9,7 +9,10 @@ const TOOL_NAME = 'Scales';
 const containerSx: SxProps<Theme> = {
   m: .8,
   p: 2.5,
+  ml: 'auto',
+  mr: 'auto',
   display: { xs: 'none', md: 'flex' },
+  maxWidth: '850px',
   flexDirection: 'column',
   alignItems: 'center',
   overflow: 'hidden',
