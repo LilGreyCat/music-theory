@@ -10,6 +10,7 @@ const getSx = (mobile: boolean): SxProps<Theme> => ({
     letterSpacing: ".3rem",
     color: "inherit",
     textDecoration: "none",
+    pr: 1,
   }
 );
 

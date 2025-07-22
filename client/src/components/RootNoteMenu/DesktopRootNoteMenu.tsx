@@ -1,39 +1,19 @@
-import { Box, Typography, Stack } from '@mui/material';
-import type { SxProps, Theme } from '@mui/material';
+import React from 'react';
+import { Box, Stack } from '@mui/material';
 import { NOTES, COLORS } from './constants';
 import { useQueryParam } from '../../hooks/useQueryParam';
 import { DesktopNoteButton } from './NoteButton/DesktopNoteButton';
 
-const TOOL_NAME = 'Scales';
-
-const containerSx: SxProps<Theme> = {
-  m: .8,
-  p: 2.5,
-  ml: 'auto',
-  mr: 'auto',
-  display: { xs: 'none', md: 'flex' },
-  maxWidth: '850px',
-  flexDirection: 'column',
-  alignItems: 'center',
-  overflow: 'hidden',
-  borderBottom: '1px solid',
-  borderColor: 'divider',
+interface DesktopRootNoteMenuProps {
+  toolName: string;
 };
 
-export const DesktopRootNoteMenu: React.FC = () => {
+export const DesktopRootNoteMenu: React.FC<DesktopRootNoteMenuProps> = ({toolName}) => {
   // Use a separate query param per tool to preserve state when toggling other tools
-  const [root, setRoot] = useQueryParam(`root_${TOOL_NAME}`);
+  const [root, setRoot] = useQueryParam(`root_${toolName}`);
 
   return (
-    <Box sx={containerSx}>
-      <Typography
-        variant="subtitle1"
-        component="label"
-        sx={{ fontWeight: 'bold', mb: 1.5 }}
-      >
-        Pick a <strong>root note</strong>
-      </Typography>
-
+    <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column' }}>
       <Stack
         direction="row"
         flexWrap="wrap"
