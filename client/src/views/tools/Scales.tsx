@@ -24,7 +24,7 @@ const typoSx: SxProps<Theme> = {
   pt: '5px',
   pb: '5px',
   margin: 0,
-  color: 'text.disabled',
+  color: 'text.primary',
   fontSize: '12px',
   fontWeight: 'bold',
   textTransform: 'uppercase',
