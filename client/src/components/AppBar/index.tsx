@@ -8,8 +8,10 @@ type ResponsiveAppBarProps = {
   onToggleTool: (tool: string) => void;
 };
 
-export const ResponsiveAppBar = (
-  { visibleTools, onToggleTool }: ResponsiveAppBarProps) => {
+export const ResponsiveAppBar = ({
+  visibleTools,
+  onToggleTool
+}: ResponsiveAppBarProps) => {
   return (
     <AppBar position="static">
       <Container maxWidth="xl">

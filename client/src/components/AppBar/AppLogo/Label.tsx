@@ -14,7 +14,9 @@ const getSx = (mobile: boolean): SxProps<Theme> => ({
   }
 );
 
-export const LogoLabel = ({ mobile = false }: AppLogoProps) => (
+export const LogoLabel = ({
+  mobile = false
+}: AppLogoProps) => (
   <Typography
     variant={mobile ? "h5" : "h6"}
     noWrap

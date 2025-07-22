@@ -13,9 +13,10 @@ const boxSx: SxProps<Theme> = {
   gap: 1
 };
 
-export const DesktopMenu: React.FC<Props> = (
-  { visibleTools = [], onToggleTool }
-) => {
+export const DesktopMenu = ({
+  visibleTools = [],
+  onToggleTool
+}: Props) => {
    return (
     <Box sx={boxSx}>
       {pages.map((page) => (

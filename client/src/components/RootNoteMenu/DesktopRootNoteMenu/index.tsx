@@ -1,14 +1,15 @@
-import React from 'react';
 import { Box, Stack } from '@mui/material';
-import { NOTES, COLORS } from './constants';
-import { useQueryParam } from '../../hooks/useQueryParam';
-import { DesktopNoteButton } from './NoteButton/DesktopNoteButton';
+import { NOTES, COLORS } from '../constants';
+import { useQueryParam } from '../../../hooks/useQueryParam';
+import { DesktopNoteButton } from './DesktopNoteButton';
 
 interface DesktopRootNoteMenuProps {
   toolName: string;
 };
 
-export const DesktopRootNoteMenu: React.FC<DesktopRootNoteMenuProps> = ({toolName}) => {
+export const DesktopRootNoteMenu = ({
+  toolName
+}: DesktopRootNoteMenuProps) => {
   // Use a separate query param per tool to preserve state when toggling other tools
   const [root, setRoot] = useQueryParam(`root_${toolName}`);
 

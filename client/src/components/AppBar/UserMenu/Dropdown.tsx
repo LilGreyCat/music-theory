@@ -7,9 +7,11 @@ interface Props {
   onClose: () => void;
 };
 
-export const UserMenuDropdown: React.FC<Props> = (
-  { anchorEl, isOpen, onClose }
-) => {
+export const UserMenuDropdown = ({
+  anchorEl,
+  isOpen,
+  onClose
+}: Props) => {
   return (
     <Menu
       anchorEl={anchorEl}

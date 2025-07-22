@@ -1,4 +1,3 @@
-import React from "react"
 import { Button } from "@mui/material"
 import type { SxProps, Theme } from "@mui/material"
 
@@ -28,7 +27,12 @@ const getNoteButtonSx = (active: boolean, color: string): SxProps<Theme> => ({
   },
 });
 
-export const DesktopNoteButton: React.FC<NoteButtonProps> = ({ note, isActive, onSelect, color }) => (
+export const DesktopNoteButton = ({
+  note,
+  isActive,
+  onSelect,
+  color
+}: NoteButtonProps) => (
   <Button
     size="small"
     variant={isActive ? 'contained' : 'outlined'}
