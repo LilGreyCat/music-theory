@@ -4,8 +4,11 @@ import type { SxProps, Theme } from "@mui/material";
 interface DesktopModeButtonProps {
     mode: string;
     isActive: boolean;
+    label?: string;
     onSelect: (mode: string) => void;
     color: string;
+    onMouseEnter?: React.MouseEventHandler<HTMLButtonElement>;
+    onMouseLeave?: React.MouseEventHandler<HTMLButtonElement>;
 }
 
 const getModeButtonSx = (active: boolean, color: string): SxProps<Theme> => ({
@@ -30,15 +33,20 @@ const getModeButtonSx = (active: boolean, color: string): SxProps<Theme> => ({
 export const DesktopModeButton = ({
     mode,
     isActive,
+    label = mode,
     onSelect,
-    color
+    color,
+    onMouseEnter,
+    onMouseLeave
 }: DesktopModeButtonProps) => (
     <Button
         size="small"
         variant={isActive ? 'contained' : 'outlined'}
         onClick={() => onSelect(mode)}
         sx={getModeButtonSx(isActive, color)}
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
     >
-        {mode}
+        {label}
     </Button>
 );

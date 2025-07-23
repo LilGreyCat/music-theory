@@ -1,6 +1,22 @@
-export const MODES = ['Ionian', 'Dorian', 'Phrygian', 'Lydian', 'Mixolydian', 'Aeolian', 'Locrian'];
+export const MODES = [
+    'Ionian',
+    'Dorian',
+    'Phrygian',
+    'Lydian',
+    'Mixolydian',
+    'Aeolian',
+    'Locrian'
+];
 
-export const MODES_SHORT = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+export const MODES_SHORT = [
+    'I',
+    'II',
+    'III',
+    'IV',
+    'V',
+    'VI',
+    'VII'
+];
 
 export const COLORS = [
     "hsl(0, 80%, 60%);",
