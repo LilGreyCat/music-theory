@@ -10,7 +10,6 @@ interface DesktopRootNoteMenuProps {
 export const DesktopRootNoteMenu = ({
   toolName
 }: DesktopRootNoteMenuProps) => {
-  // Use a separate query param per tool to preserve state when toggling other tools
   const [root, setRoot] = useQueryParam(`root_${toolName}`);
 
   return (

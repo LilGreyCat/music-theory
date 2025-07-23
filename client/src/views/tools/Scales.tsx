@@ -1,6 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
 import { RootNoteMenu } from '../../components/RootNoteMenu';
+import { ModeMenu } from '../../components/ModeMenu';
 
 const boxSx: SxProps<Theme> = {
   position: 'relative',
@@ -43,6 +44,7 @@ export const Scales = () => {
       </Typography>
       {/* Your desktop-only root-note selector */}
       <RootNoteMenu />
+      <ModeMenu />
       {/* Future: ModePicker, Generate button, ScaleDisplay, etc. */}
     </Box>
   );
