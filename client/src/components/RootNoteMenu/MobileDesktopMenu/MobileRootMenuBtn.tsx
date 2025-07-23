@@ -12,10 +12,13 @@ interface MobileRootMenuBtnProps {
 const buttonSx = (color: string): SxProps<Theme> => ({
   color: color || 'inherit',
   borderColor: color || 'inherit',
-  fontWeight: 'bold',
-  fontSize: '1rem',
+  fontWeight: 700,
+  fontSize: 28,
+  fontFamily: 'monospace',
   m: 'auto',
-  maxWidth: '50px',
+  maxWidth: '100px',
+  width: '100%',
+  height: '60px',
   transition: 'background-color 0.3s ease, transform 0.2s ease',
   '&:hover, &:active': {
     backgroundColor: alpha(color, 0.2),
