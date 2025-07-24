@@ -31,6 +31,11 @@ export const MobileModeMenuBtn = ({
     onSetOpen
 }: MobileModeMenuBtnProps) => {
     const handleClickOpen = () => onSetOpen(true);
+    const idx = MODES.indexOf(mode);
+    const displayLabel =
+        idx > -1
+        ? `${MODES_SHORT[idx]}. ${mode}`
+        : 'Mode';
 
     return (
         <Button
@@ -38,7 +43,7 @@ export const MobileModeMenuBtn = ({
             onClick={handleClickOpen}
             sx={buttonSx(color)}
         >
-            { MODES_SHORT[MODES.indexOf(mode)] + '. ' + mode || 'Mode'}
+            { displayLabel }
         </Button>
     );
 };

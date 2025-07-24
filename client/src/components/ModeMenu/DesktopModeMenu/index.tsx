@@ -30,7 +30,11 @@ export const DesktopModeMenu = ({
     const [mode, setMode] = useQueryParam(`mode_${toolName}`);
     const [hoveredMode, setHoveredMode] = useState<string | null>(null);
 
-    const displayMode = hoveredMode?.toLocaleUpperCase() ?? mode.toUpperCase() ?? "MODE";
+    const displayMode = hoveredMode
+        ? hoveredMode.toUpperCase()
+        : mode
+            ? mode.toUpperCase()
+            : "MODE";
 
     return (
         <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column' }}>
