@@ -1,5 +1,4 @@
 import { ResponsiveAppBar } from "../components/AppBar";
-// import { ScalesView } from "../views/ScalesView";
 // import { ChordsView } from "../views/ChordsView";
 // import { IntervalsView } from "../views/IntervalsView";
 import { useVisibleTools } from "../hooks/useVisibleTools";
@@ -14,11 +13,11 @@ export const WorkspaceLayout = () => {
         visibleTools={visibleTools}
         onToggleTool={toggleTool}
       />
-      <main>
-        {visibleTools.includes("Scales") && <Scales />}
-        {/*{visible.includes("chords") && <ChordsView />}
-        {visible.includes("intervals") && <IntervalsView />} */}
-      </main>
+        <main>
+          {visibleTools.includes("Scales") && <Scales />}
+          {/*{visible.includes("chords") && <ChordsView />}
+          {visible.includes("intervals") && <IntervalsView />} */}
+        </main>
     </>
   );
 };

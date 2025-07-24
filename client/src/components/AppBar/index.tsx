@@ -13,7 +13,7 @@ export const ResponsiveAppBar = ({
   onToggleTool
 }: ResponsiveAppBarProps) => {
   return (
-    <AppBar position="static">
+    <AppBar position="sticky">
       <Container maxWidth="xl">
         <Toolbar disableGutters>
           <AppLogo />
