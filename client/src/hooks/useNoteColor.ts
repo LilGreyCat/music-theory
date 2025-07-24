@@ -6,7 +6,7 @@ import { useMemo } from 'react'
  * Given a root note string, returns the corresponding HSL color
  * (or theme.text.secondary if the note isn’t found).
  */
-export function useNoteColor(root: string) {
+export const useNoteColor = (root: string) => {
   const theme = useTheme()
 
   return useMemo(() => {

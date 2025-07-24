@@ -10,7 +10,7 @@ interface DesktopModeMenuProps {
 
 const typoSx = {
     mt: 5,
-    minWidth: '155px',
+    minWidth: '175px',
     textAlign: 'center',
     color: 'text.primary',
     border: '2px solid',
@@ -30,7 +30,7 @@ export const DesktopModeMenu = ({
     const [mode, setMode] = useQueryParam(`mode_${toolName}`);
     const [hoveredMode, setHoveredMode] = useState<string | null>(null);
 
-    const displayMode = hoveredMode ?? mode ?? "MODE";
+    const displayMode = hoveredMode?.toLocaleUpperCase() ?? mode.toUpperCase() ?? "MODE";
 
     return (
         <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column' }}>

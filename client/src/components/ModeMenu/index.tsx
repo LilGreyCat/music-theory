@@ -1,4 +1,5 @@
 import { DesktopModeMenu } from "./DesktopModeMenu";
+import { MobileModeMenu } from "./MobileModeMenu";
 import type { SxProps, Theme } from "@mui/material";
 import { Box, Typography } from "@mui/material";
 
@@ -38,6 +39,7 @@ export const ModeMenu = () => {
                 Pick a <strong>Mode:</strong>
             </Typography>
             <DesktopModeMenu toolName={TOOL_NAME} />
+            <MobileModeMenu toolName={TOOL_NAME} />
         </Box>
     );
 };

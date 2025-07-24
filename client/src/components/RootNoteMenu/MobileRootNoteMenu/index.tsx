@@ -27,20 +27,20 @@ export const MobileRootNoteMenu = ({
 }: MobileRootNoteMenuProps) => {
   const [open, setOpen] = useState(false);
   const [root, setRoot] = useQueryParam(`root_${toolName}`);
-  const color = useNoteColor(root)
+  const noteColor = useNoteColor(root)
 
   return (
     <Box sx={containerSx}>
       <MobileRootMenuBtn
         onSetOpen={setOpen}
-        color={color}
+        color={noteColor}
         root={root}
       />
       <MobileRootNoteDialog
         open={open}
         setOpen={setOpen}
         root={root}
-        color={color}
+        color={noteColor}
         setRoot={setRoot}
       />
     </Box>

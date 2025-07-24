@@ -1,5 +1,5 @@
 import { DesktopRootNoteMenu } from './DesktopRootNoteMenu';
-import { MobileRootNoteMenu } from './MobileDesktopMenu';
+import { MobileRootNoteMenu } from './MobileRootNoteMenu';
 import type { SxProps, Theme } from '@mui/material';
 import { Typography } from '@mui/material';
 import { Box } from '@mui/material';
