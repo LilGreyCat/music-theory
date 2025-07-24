@@ -1,9 +1,8 @@
-import { Box, Typography, CircularProgress } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
 import { RootNoteMenu } from '../../components/RootNoteMenu';
 import { ModeMenu } from '../../components/ModeMenu';
-import { ScaleStep } from '../../components/ScaleStep';
-import { useScale } from '../../hooks/useScale';
+import { ScaleDisplayer } from '../../components/ScaleDisplayer';
 
 const boxSx: SxProps<Theme> = {
   position: 'relative',
@@ -38,39 +37,16 @@ const typoSx: SxProps<Theme> = {
   backgroundColor: 'divider',
 }
 
-export const Scales = () => {
-  const { scale, loading, error, root, mode } = useScale('Scales');
+export const ScalesView = () => {
 
   return (
     <Box sx={boxSx}>
       <Typography variant="h5" gutterBottom sx={typoSx}>
         Scale Explorer
       </Typography>
-      {/* Your desktop-only root-note selector */}
       <RootNoteMenu />
       <ModeMenu />
-
-      {loading && <CircularProgress />}
-
-      {error && (
-        <Typography variant="body1" color="error">
-          Error Loading scale: {error}
-        </Typography>
-      )}
-
-      {scale && (
-        <>
-          <Typography sx={{ mt: 2 }}>
-            {mode} scale from {root}:
-          </Typography>
-          <Box>
-            {scale.notes.map((note, idx) => (
-              <ScaleStep key={idx} note={note.name} role={note.role} />
-            ))}
-          </Box>
-        </>
-      )}
-
+      <ScaleDisplayer />
     </Box>
   );
-}
+};
