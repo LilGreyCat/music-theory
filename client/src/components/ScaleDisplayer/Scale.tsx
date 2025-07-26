@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { DesktopScaleStep } from "./DesktopScaleStep";
+import { ScaleStep } from "./ScaleStep";
 import type { SxProps, Theme } from "@mui/material";
 import type { ScaleResult } from "../../hooks/useScale";
 
@@ -47,7 +47,7 @@ export const Scale = ({root, mode, scale}: ScaleProps) => (
       </Typography>
       <Box sx={boxSx}>
         {scale.notes.map((note, idx) => (
-          <DesktopScaleStep key={idx} note={note.name} role={note.role} />
+          <ScaleStep key={idx} note={note.name} role={note.role} />
         ))}
       </Box>
     </Box>

@@ -35,7 +35,7 @@ const roleSx = {
   borderColor: {xs: 'divider'},
 };
 
-export const DesktopScaleStep: React.FC<ScaleStepProps> = ({ note, role }) => {
+export const ScaleStep: React.FC<ScaleStepProps> = ({ note, role }) => {
   const color = useNoteColor(note);
   
   return (
