@@ -31,7 +31,7 @@ export const DesktopScaleStep: React.FC<ScaleStepProps> = ({ note, role }) => {
   return (
     <Box sx={stepSx(color)}>
     <Typography variant="h6">
-      {note.replaceAll('#', '♯')}
+      {note.replaceAll('#', '♯').replaceAll('b', '♭')}
     </Typography>
     <Typography variant="caption" color="text.secondary">
       {role}
