@@ -27,8 +27,6 @@ const containerSx: SxProps<Theme> = {
   flexDirection: 'column',
   width: { xs: '94%', md: 'auto' },
   overflow: 'hidden',
-  borderBottom: '1px solid',
-  borderColor: 'divider',
 };
 
 const typoSx: SxProps<Theme> = {
@@ -43,7 +41,9 @@ const typoSx: SxProps<Theme> = {
 export const Scale = ({root, mode, scale}: ScaleProps) => (
     <Box sx={containerSx} >
       <Typography sx={typoSx}>
-        <strong>{mode}</strong> scale from <strong>{root.replace('#', '♯')} :</strong>
+        <strong>{mode} </strong>
+        scale from
+        <strong> {root.replace('#', '♯')} :</strong>
       </Typography>
       <Box sx={boxSx}>
         {scale.notes.map((note, idx) => (
