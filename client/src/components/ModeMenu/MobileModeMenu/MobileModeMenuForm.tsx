@@ -6,7 +6,8 @@ import {
     OutlinedInput
 } from '@mui/material'
 import type { SelectChangeEvent } from '@mui/material'
-import { MODES, MODES_SHORT, COLORS } from '../constants'
+import { MODES } from '../../../global/constants'
+import type { ModeInfo } from '../../../global/constants'
 import { useModeColor } from '../../../hooks/useModeColor'
 
 interface MobileModeMenuFormProps {
@@ -35,17 +36,22 @@ export const MobileModeMenuForm = ({
             input={<OutlinedInput label="Mode" />}
             sx={{ color: useModeColor(mode) }}
           >
-            {MODES.map((mode, idx) => (
-              <MenuItem
-                key={mode}
-                value={mode}
-                sx={{ color: COLORS[idx] }}
-              >
-                { MODES_SHORT[MODES.indexOf(mode)] + '. ' + mode }
-              </MenuItem>
-            ))}
+            {MODES.map((mode) => CreateMenuItem(mode))}
           </Select>
         </FormControl>
     )
 };
-    
+
+const CreateMenuItem = (mode: ModeInfo) => {
+  const color = useModeColor(mode.name)
+
+  return (
+    <MenuItem
+      key={mode.name}
+      value={mode.name}
+      sx={{ color: color }}
+    >
+      { mode.short + '. ' + mode.name }
+    </MenuItem>
+  );
+};    

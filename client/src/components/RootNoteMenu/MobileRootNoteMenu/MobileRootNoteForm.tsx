@@ -6,12 +6,11 @@ import {
     OutlinedInput
 } from '@mui/material'
 import type { SelectChangeEvent } from '@mui/material'
-import { NOTES, COLORS } from '../constants'
+import { CHROMATIC_SCALE } from '../../../global/constants'
 import { useNoteColor } from '../../../hooks/useNoteColor'
 
 interface MobileRootNoteFormProps {
     root: string
-    color: string
     setRoot: (root: string) => void
 }
 
@@ -34,16 +33,21 @@ export const MobileRootNoteForm: React.FC<MobileRootNoteFormProps> = (
             input={<OutlinedInput label="Root" />}
             sx={{ color: useNoteColor(root) }}
           >
-            {NOTES.map((note, idx) => (
-              <MenuItem
-                key={note}
-                value={note}
-                sx={{ color: COLORS[idx] }}
-              >
-                {note.replace('#', '♯')}
-              </MenuItem>
-            ))}
+            {CHROMATIC_SCALE.map((note) => CreateMenuItem(note))}
           </Select>
         </FormControl>
     );
 };
+
+const CreateMenuItem = (note: string) => {
+    const noteColor = useNoteColor(note);
+    return (
+        <MenuItem
+          key={note}
+          value={note}
+          sx={{ color: noteColor }}
+        >
+          {note.replace('#', '♯')}
+        </MenuItem>
+    )
+}

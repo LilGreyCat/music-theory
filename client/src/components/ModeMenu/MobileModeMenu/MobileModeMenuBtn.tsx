@@ -1,6 +1,6 @@
 import { Button, alpha } from '@mui/material';
 import type { SxProps, Theme } from '@mui/material';
-import { MODES, MODES_SHORT } from '../constants';
+import { MODES } from '../../../global/constants';
 
 interface MobileModeMenuBtnProps {
     mode: string
@@ -31,10 +31,9 @@ export const MobileModeMenuBtn = ({
     onSetOpen
 }: MobileModeMenuBtnProps) => {
     const handleClickOpen = () => onSetOpen(true);
-    const idx = MODES.indexOf(mode);
-    const displayLabel =
-        idx > -1
-        ? `${MODES_SHORT[idx]}. ${mode}`
+    const modeInfo = MODES.find(m => m.name === mode);
+    const displayLabel = modeInfo
+        ? `${modeInfo.short}. ${modeInfo.name}`
         : 'Mode';
 
     return (
