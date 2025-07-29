@@ -18,7 +18,7 @@ export const ScaleDisplayer = () => {
             {scale && (
                 <> {
                   loading
-                    ? <CircularProgress/>
+                    ? <CircularProgress sx={{ ml: 'auto', mr: 'auto' }}/>
                     : <Scale root={root} mode={mode} scale={scale}/>
                 } </>
             )}

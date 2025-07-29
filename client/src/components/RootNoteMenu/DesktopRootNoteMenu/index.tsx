@@ -1,5 +1,6 @@
 import { Box, Stack } from '@mui/material';
-import { NOTES, COLORS } from '../constants';
+import { CHROMATIC_SCALE } from '../../../global/constants';
+import { useNoteColor } from '../../../hooks/useNoteColor';
 import { useQueryParam } from '../../../hooks/useQueryParam';
 import { DesktopNoteButton } from './DesktopNoteButton';
 
@@ -20,18 +21,28 @@ export const DesktopRootNoteMenu = ({
         spacing={2}
         sx={{ mt: 1 }}
       >
-        {NOTES.map((note, idx) => {
-          return (
-            <DesktopNoteButton
-              key={note}
-              note={note}
-              isActive={note === root}
-              onSelect={setRoot}
-              color={COLORS[idx]}
-            />
-          );
-        })}
+        {
+          CHROMATIC_SCALE.map((note) =>
+            CreateNoteButton(note, root, setRoot))
+        }
       </Stack>
     </Box>
+  );
+};
+
+const CreateNoteButton = (
+  note: string,
+  root: string,
+  setRoot: (value: string) => void
+) => {
+  const noteColor = useNoteColor(note);
+  return (
+    <DesktopNoteButton
+      key={note}
+      note={note}
+      isActive={note === root}
+      onSelect={setRoot}
+      color={noteColor}
+    />
   );
 };

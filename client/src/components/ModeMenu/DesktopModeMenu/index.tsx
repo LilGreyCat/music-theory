@@ -1,8 +1,9 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { useState } from 'react';
-import { MODES_SHORT, MODES, COLORS } from '../constants';
+import { MODES } from '../../../global/constants';
 import { DesktopModeButton } from './DesktopModeButton';
 import { useQueryParam } from '../../../hooks/useQueryParam';
+import { useModeColor } from '../../../hooks/useModeColor';
 
 interface DesktopModeMenuProps {
     toolName: string;
@@ -44,28 +45,44 @@ export const DesktopModeMenu = ({
                 spacing={3}
                 sx={{ mt: 1, minWidth: '776px', display: 'flex', justifyContent: 'center' }}
             >
-                {MODES.map((fullMode, idx) => {
-                    const shortLabel = MODES_SHORT[idx];
-                    const color = COLORS[idx];
-                    return (
-                        <DesktopModeButton
-                            key={fullMode}
-                            mode={fullMode}                  // writes “Ionian”, “Dorian”, … to URL
-                            label={shortLabel}               // what shows on the button
-                            isActive={fullMode === mode}
-                            onSelect={setMode}
-                            color={color}
-
-                            onMouseEnter={() => setHoveredMode(fullMode)}
-                            onMouseLeave={() => setHoveredMode(null)}
-                        />
-                    );
-                })}
+                {
+                  MODES.map((fullMode) => 
+                    CreateDesktopModeBtn(
+                        mode,
+                        fullMode.short,
+                        fullMode.name,
+                        setHoveredMode,
+                        setMode
+                    )
+                )}
             </Stack>
 
             <Typography sx={typoSx}>
                 { displayMode }
             </Typography>
         </Box>
+    );
+};
+
+const CreateDesktopModeBtn = (
+    mode: string,
+    shortLabel: string,
+    fullMode: string,
+    setHoveredMode: React.Dispatch<React.SetStateAction<string | null>>,
+    setMode: (mode: string) => void
+) => {
+    const color = useModeColor(fullMode);
+    
+    return (
+        <DesktopModeButton
+          key={fullMode}
+          mode={fullMode}
+          label={shortLabel}
+          isActive={fullMode === mode}
+          onSelect={setMode}
+          color={color}
+          onMouseEnter={() => setHoveredMode(fullMode)}
+          onMouseLeave={() => setHoveredMode(null)}
+        />
     );
 };
