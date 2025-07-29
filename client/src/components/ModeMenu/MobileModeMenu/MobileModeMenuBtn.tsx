@@ -15,9 +15,10 @@ const buttonSx = (color: string): SxProps<Theme> => ({
     fontSize: 22,
     fontFamily: 'monospace',
     m: 'auto',
-    width: '220px',
+    width: '80%',
     minWidth: '220px',
     height: '60px',
+    backgroundColor: alpha(color, 0.1),
     transition: 'background-color 0.3s ease, transform 0.2s ease',
     '&:hover, &:active': {
         backgroundColor: alpha(color, 0.2),

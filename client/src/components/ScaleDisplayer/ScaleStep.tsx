@@ -16,6 +16,7 @@ const stepSx = (color: string): SxProps<Theme> => ({
   bgcolor: 'background.paper',
   border: `1px solid`,
   borderColor: alpha(color, 0.5),
+  backgroundColor: alpha(color, 0.1),
   borderRadius: '8px',
   p: 1,
   m: 0.5,
@@ -25,15 +26,15 @@ const stepSx = (color: string): SxProps<Theme> => ({
   color: color
 });
 
-const roleSx = {
+const roleSx = (color: string): SxProps<Theme> => ({
   width: {xs: '70px'},
   height: {xs: '40px'},
   display: {xs: 'flex'},
   alignItems: {xs: 'center'},
   justifyContent: {xs: 'center'},
   borderLeft: {xs: '1px solid', md: 'none'},
-  borderColor: {xs: 'divider'},
-};
+  borderColor: {xs: color, md: 'none'},
+});
 
 export const ScaleStep: React.FC<ScaleStepProps> = ({ note, role }) => {
   const color = useNoteColor(note);
@@ -43,7 +44,7 @@ export const ScaleStep: React.FC<ScaleStepProps> = ({ note, role }) => {
       <Typography variant="h6" sx={{width: {xs: '100%'}}} >
         {note.replaceAll('#', '♯').replaceAll('b', '♭')}
       </Typography>
-      <Typography variant="caption" sx={roleSx} color="text.secondary">
+      <Typography variant="caption" sx={roleSx(color)} color="text.secondary">
         {role}
       </Typography>
     </Box>
