@@ -6,7 +6,7 @@
   ],
   "compilerOptions": {
     "paths": {
-      "@mui/icons-material": ["./node_modules/@mui/icons-material"]
+      "@mui/icons-material": ["./node_modules/@mui/icons-material"],
     }
   }
 }
