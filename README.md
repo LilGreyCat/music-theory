@@ -57,5 +57,5 @@ adaptez aussi ce proxy.
 - Branches : `feature/…`, `fix/…`, `chore/…`, créées depuis `main`.
 - Ouvrir une PR vers `main` (template dans `.github/pull_request_template.md`).
 - La CI (`.github/workflows/ci.yml`) doit être verte : gofmt, vet, tests Go,
-  typecheck, lint et build du front.
+  govulncheck, puis typecheck, lint et build du front.
 - Ne jamais versionner de `.env` ; ajouter toute nouvelle variable à `.env.example`.

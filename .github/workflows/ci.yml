@@ -58,7 +58,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: ${{ needs.detect.outputs.go_dir }}/go.mod
+          # go.mod fixe la version minimale du langage ; la CI utilise la
+          # dernière version stable pour bénéficier des correctifs de sécurité
+          # de la stdlib (sinon govulncheck échoue sur des CVE déjà corrigées).
+          go-version: stable
       - name: Formatage (gofmt)
         run: |
           out="$(gofmt -l .)"
@@ -72,7 +75,7 @@ jobs:
       - name: Tests
         run: go test ./... -race
       - name: Vulnérabilités Go
-        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
 
   frontend:
     needs: detect
@@ -100,7 +103,8 @@ jobs:
             *)    npm ci ;;
           esac
       - name: Typecheck
-        run: npx tsc --noEmit
+        # tsconfig.json n'a que des références : `tsc --noEmit` ne vérifierait rien.
+        run: npx tsc -b
       - name: Lint
         run: $PM run lint
       # TODO : réactiver quand vitest sera ajouté aux devDependencies de apps/web

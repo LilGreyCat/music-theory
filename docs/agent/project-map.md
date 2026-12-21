@@ -39,7 +39,8 @@ Depuis la racine (`make help` liste tout).
 
 - `make build` : `apps/api/bin/server` + `apps/web/dist`.
 - `make lint` : `gofmt -l` + `go vet` (API), `eslint .` (web).
-- Typecheck web : `cd apps/web && npx tsc --noEmit` (inclus dans `npm run build`).
+- Typecheck web : `cd apps/web && npx tsc -b` (inclus dans `npm run build`).
+  Ne pas utiliser `tsc --noEmit` : `tsconfig.json` n'a que des références.
 
 ### Tests
 
