@@ -1,0 +1,131 @@
+# Vérifie chaque pull request.
+# Dans la protection de branche de main, rends obligatoire UNIQUEMENT le check « ci » :
+# il échoue si un job échoue OU si aucun projet n'a été détecté.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      go_dir: ${{ steps.stack.outputs.go_dir }}
+      web_dir: ${{ steps.stack.outputs.web_dir }}
+      pm: ${{ steps.stack.outputs.pm }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: stack
+        name: Détecter les racines et le gestionnaire de paquets
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          go_dir=""
+          for d in apps/api backend .; do
+            if [ -f "$d/go.mod" ]; then go_dir="$d"; break; fi
+          done
+
+          web_dir=""
+          for d in apps/web frontend; do
+            if [ -f "$d/package.json" ]; then web_dir="$d"; break; fi
+          done
+
+          pm="npm"
+          if [ -n "$web_dir" ]; then
+            if [ -f "$web_dir/pnpm-lock.yaml" ] || [ -f pnpm-lock.yaml ]; then pm="pnpm"
+            elif [ -f "$web_dir/yarn.lock" ] || [ -f yarn.lock ]; then pm="yarn"
+            fi
+          fi
+
+          echo "go_dir=$go_dir" >> "$GITHUB_OUTPUT"
+          echo "web_dir=$web_dir" >> "$GITHUB_OUTPUT"
+          echo "pm=$pm" >> "$GITHUB_OUTPUT"
+          echo "Go: ${go_dir:-aucun} · Web: ${web_dir:-aucun} ($pm)"
+
+  go:
+    needs: detect
+    if: needs.detect.outputs.go_dir != ''
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ needs.detect.outputs.go_dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ${{ needs.detect.outputs.go_dir }}/go.mod
+      - name: Formatage (gofmt)
+        run: |
+          out="$(gofmt -l .)"
+          if [ -n "$out" ]; then
+            echo "::error::Fichiers non formatés :"
+            echo "$out"
+            exit 1
+          fi
+      - name: Vet
+        run: go vet ./...
+      - name: Tests
+        run: go test ./... -race
+      - name: Vulnérabilités Go
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+
+  frontend:
+    needs: detect
+    if: needs.detect.outputs.web_dir != ''
+    runs-on: ubuntu-latest
+    env:
+      PM: ${{ needs.detect.outputs.pm }}
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+    defaults:
+      run:
+        working-directory: ${{ needs.detect.outputs.web_dir }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Activer pnpm / yarn
+        if: env.PM != 'npm'
+        run: corepack enable
+      - name: Install
+        run: |
+          case "$PM" in
+            pnpm) pnpm install --frozen-lockfile ;;
+            yarn) yarn install --frozen-lockfile ;;
+            *)    npm ci ;;
+          esac
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: $PM run lint
+      # TODO : réactiver quand vitest sera ajouté aux devDependencies de apps/web
+      # (aucun test runner n'est installé : npx téléchargerait une dépendance non déclarée).
+      # - name: Tests
+      #   run: $PM run test
+      - name: Build
+        run: $PM run build
+
+  ci:
+    name: ci
+    needs: [detect, go, frontend]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Résultat global
+        run: |
+          if [ -z "${{ needs.detect.outputs.go_dir }}${{ needs.detect.outputs.web_dir }}" ]; then
+            echo "::error::Aucun projet Go ou web détecté : adapte ci.yml à docs/agent/project-map.md"
+            exit 1
+          fi
+          for r in "${{ needs.detect.result }}" "${{ needs.go.result }}" "${{ needs.frontend.result }}"; do
+            case "$r" in
+              success|skipped) ;;
+              *) echo "::error::Un job a échoué ($r)"; exit 1 ;;
+            esac
+          done
+          echo "CI OK"
