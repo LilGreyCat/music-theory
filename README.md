@@ -52,6 +52,9 @@ adaptez aussi ce proxy.
 | `lint` | gofmt + go vet, puis eslint |
 | `clean` | supprime les artefacts de build |
 
+Les samples audio (`apps/web/public/samples/`) sont sous licence CC0 (VSCO 2 CE) ;
+voir `apps/web/public/samples/ATTRIBUTION.md`.
+
 ## Contribution
 
 - Branches : `feature/…`, `fix/…`, `chore/…`, créées depuis `main`.

@@ -1,5 +1,9 @@
+import { useMemo } from "react";
 import { Box, Typography } from "@mui/material";
 import { ScaleStep } from "./ScaleStep";
+import { ScalePlayerControls } from "./ScalePlayerControls";
+import { useInstrument } from "../../hooks/useInstrument";
+import { useNotePlayer } from "../../hooks/useNotePlayer";
 import type { SxProps, Theme } from "@mui/material";
 import type { ScaleResult } from "../../hooks/useScale";
 
@@ -38,17 +42,38 @@ const typoSx: SxProps<Theme> = {
   pl: 1, pr: 1
 };
 
-export const Scale = ({root, mode, scale}: ScaleProps) => (
+export const Scale = ({root, mode, scale}: ScaleProps) => {
+  const { instrument, setInstrument } = useInstrument();
+  const names = useMemo(() => scale.notes.map(n => n.name), [scale.notes]);
+  const player = useNotePlayer(names, instrument);
+
+  return (
     <Box sx={containerSx} >
       <Typography sx={typoSx}>
         <strong>{mode} </strong>
         scale from
         <strong> {root.replace('#', '♯')} :</strong>
       </Typography>
+      <ScalePlayerControls
+        status={player.status}
+        instrument={instrument}
+        error={player.error}
+        onInstrumentChange={setInstrument}
+        onPlayScale={player.playScale}
+        onStop={player.stop}
+        onDismissError={player.dismissError}
+      />
       <Box sx={boxSx}>
         {scale.notes.map((note, idx) => (
-          <ScaleStep key={idx} note={note.name} role={note.role} />
+          <ScaleStep
+            key={idx}
+            note={note.name}
+            role={note.role}
+            active={player.activeIndex === idx}
+            onPlay={() => player.playNote(idx)}
+          />
         ))}
       </Box>
     </Box>
-);
+  );
+};

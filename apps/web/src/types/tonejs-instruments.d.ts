@@ -4,8 +4,12 @@ declare module '@stellarogs/tonejs-instruments' {
   export interface SampleLibraryOptions {
     instruments: string | string[];
     baseUrl?: string;
+    ext?: string;
+    minify?: boolean;
+    onload?: () => void;
   }
   export const SampleLibrary: {
-    load(options: SampleLibraryOptions): Promise<import('tone').Sampler>;
+    // Synchronous: completion is signalled through `onload`.
+    load(options: SampleLibraryOptions): import('tone').Sampler;
   };
 }

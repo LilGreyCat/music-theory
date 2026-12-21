@@ -55,3 +55,23 @@ export const MODES: ModeInfo[] = [
     { name: 'Aeolian',    short: 'VI',  colorIdx: 9 },
     { name: 'Locrian',    short: 'VII', colorIdx: 11 },
 ];
+
+export const TOOL_NAME = 'Scales';
+
+export interface InstrumentInfo {
+    id: string;
+    label: string;
+};
+
+/** `id` = folder name in `public/samples/<id>/` (CC0, VSCO 2 CE). */
+export const INSTRUMENTS: InstrumentInfo[] = [
+    { id: 'piano',     label: 'Piano' },
+    { id: 'organ',     label: 'Organ' },
+    { id: 'harp',      label: 'Harp' },
+    { id: 'violin',    label: 'Violin' },
+    { id: 'flute',     label: 'Flute' },
+    { id: 'trumpet',   label: 'Trumpet' },
+    { id: 'xylophone', label: 'Xylophone' },
+];
+
+export const DEFAULT_INSTRUMENT = 'piano';
