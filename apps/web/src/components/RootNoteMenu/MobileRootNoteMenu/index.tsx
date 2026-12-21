@@ -40,7 +40,6 @@ export const MobileRootNoteMenu = ({
         open={open}
         setOpen={setOpen}
         root={root}
-        color={noteColor}
         setRoot={setRoot}
       />
     </Box>

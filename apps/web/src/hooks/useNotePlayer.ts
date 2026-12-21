@@ -7,7 +7,7 @@ export const useNotePlayer = (
     notes: string[],
     instrument: string
 ) => {
-    const [player, setPlayer] = useState<Tone.Player | null>(null);
+    const [player, setPlayer] = useState<Tone.Sampler | null>(null);
     const [loading, setLoading] = useState(false);
 
     const handlePlay = async () => {
@@ -34,4 +34,6 @@ export const useNotePlayer = (
             );
         })
     };
+
+    return { loading, play: handlePlay };
 };

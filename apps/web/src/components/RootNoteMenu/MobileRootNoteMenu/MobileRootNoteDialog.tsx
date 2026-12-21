@@ -10,7 +10,6 @@ import { MobileRootNoteForm } from './MobileRootNoteForm';
 interface MobileRootNoteDialogProps {
     open: boolean;
     root: string;
-    color: string;
     setOpen: (open: boolean) => void;
     setRoot: (root: string) => void;
 }
@@ -18,7 +17,6 @@ interface MobileRootNoteDialogProps {
 export const MobileRootNoteDialog = ({
     open,
     root,
-    color,
     setOpen,
     setRoot
 }: MobileRootNoteDialogProps) => {
@@ -37,7 +35,6 @@ export const MobileRootNoteDialog = ({
           <DialogContent>
             <MobileRootNoteForm
               root={root}
-              color={color}
               setRoot={setRoot}
             />
           </DialogContent>
