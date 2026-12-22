@@ -11,3 +11,8 @@ Recorded by Sam Gossner and Simon Dalzell; samples cut by Elan Hickler (Soundemo
 Source: https://github.com/sgossner/VSCO-2-CE and
 http://vis.versilstudios.net/vsco-community.html
 License: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+## Provenance
+Downloaded from nbrosowsky/tonejs-instruments at commit
+622c2f1c32c8cfce4158ddc3eb26e518ddef37e5 (only the files used by the app).
+Integrity: `shasum -a 256 -c SHA256SUMS` from this directory.

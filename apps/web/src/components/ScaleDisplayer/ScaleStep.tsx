@@ -10,10 +10,6 @@ interface ScaleStepProps {
   onPlay?: () => void
 }
 
-const LETTER_WORDS: Record<string, string> = {
-  C: 'C', D: 'D', E: 'E', F: 'F', G: 'G', A: 'A', B: 'B',
-}
-
 const ACCIDENTAL_WORDS: Record<string, string> = {
   '#': 'sharp',
   '##': 'double sharp',
@@ -23,7 +19,7 @@ const ACCIDENTAL_WORDS: Record<string, string> = {
 
 /** "Eb" -> "E flat", "C##" -> "C double sharp". */
 const spokenName = (note: string): string => {
-  const letter = LETTER_WORDS[note.charAt(0)] ?? note.charAt(0)
+  const letter = note.charAt(0)
   const accidental = ACCIDENTAL_WORDS[note.slice(1)]
   return accidental ? `${letter} ${accidental}` : letter
 }
@@ -71,14 +67,14 @@ export const ScaleStep: React.FC<ScaleStepProps> = ({
       component="button"
       type="button"
       onClick={onPlay}
-      aria-label={`Play ${spokenName(note)}`}
+      aria-label={`Play ${spokenName(note)}, ${role}`}
       aria-current={active ? 'true' : undefined}
       sx={stepSx(color, active)}
     >
-      <Typography variant="h6" sx={{width: {xs: '100%'}}} >
+      <Typography variant="h6" component="span" sx={{display: 'block', width: {xs: '100%'}}} >
         {note.replaceAll('#', '♯').replaceAll('b', '♭')}
       </Typography>
-      <Typography variant="caption" sx={roleSx(color)} color="text.secondary">
+      <Typography variant="caption" component="span" sx={roleSx(color)} color="text.secondary">
         {role}
       </Typography>
     </ButtonBase>

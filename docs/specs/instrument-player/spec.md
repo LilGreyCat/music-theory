@@ -19,16 +19,15 @@ on réutilise le thème MUI et les patterns de `ModeMenu`/`ScaleDisplayer`.
 
 - Nom : `instrument_Scales` (`instrument_${toolName}`, `TOOL_NAME = "Scales"`).
 - Valeur : `id` d'instrument (nom du dossier `public/samples/<id>/`, qui doit
-  être une clé de `SampleLibrary.list`, ex. `piano`).
+  être une clé de `SAMPLE_NOTES`, ex. `piano`).
 - Défaut : `piano` (`DEFAULT_INSTRUMENT`). Absent => défaut, URL non réécrite.
 - Valeur inconnue (absente de `INSTRUMENTS`) => traitée comme le défaut, URL non
   réécrite, aucune erreur affichée ; le sélecteur montre le défaut.
 - Écrit via `useQueryParam` (conserve `root_Scales`/`mode_Scales`). Comme
   root/mode, chaque changement ajoute une entrée d'historique (pas de `replace`).
 - Liste paramétrable : `INSTRUMENTS: InstrumentInfo[]` (`{ id, label }`) dans
-  `global/constants.ts`, à côté de `MODES`. Liste finale = résultat de la
-  recherche de licences ; seuls les instruments dont les fichiers sont dans
-  `public/samples/` y figurent.
+  `global/constants.ts`, à côté de `MODES`. Liste finale (licence CC0, VSCO 2
+  CE) : piano, organ, harp, violin, flute, trumpet, xylophone.
 
 ## 2. Placement
 
@@ -90,7 +89,21 @@ export function toPlayableNotes(names: string[]): string[];
 
 Rythme : une note toutes les `0.45 s` (`NOTE_INTERVAL_S`), tenue `0.6 s`
 (`NOTE_DURATION_S`), vélocité par défaut ; clic isolé : tenue `0.8 s`. Gamme
-complète ~3,2 s. Ces constantes vivent dans le hook (hors fonction pure).
+complète ~3,2 s. Ces constantes vivent dans `utils/scheduleNotes.ts` (hors
+fonction pure), ré-exportées par le hook.
+
+Décalage d'octave : `OCTAVE_SHIFT` (`global/sampleMaps.ts`, 0 par défaut,
+`xylophone: 1`, l'instrument sonnant une octave au-dessus de sa notation) est
+appliqué au moment de jouer (`shiftOctave`) ; `toPlayableNotes` reste pure.
+Plage jouée : C4-B5 (C5-B6 pour le xylophone).
+
+Déclenchement : RIEN n'est programmé à l'avance dans l'AudioContext.
+`triggerAttackRelease(note, d, tempsFutur)` enregistre le relâchement
+immédiatement et retire la source de `_activeSources` : `releaseAll()` ne
+pourrait plus la couper et Stop n'arrêterait pas le son. Chaque note est donc
+attaquée par un `setTimeout` (`triggerAttack`) et relâchée par un second
+(`triggerRelease`) ; annuler les timers + `releaseAll()` coupe tout (gigue
+setTimeout acceptée).
 
 ## 4. États et comportements
 
@@ -112,18 +125,18 @@ Machine : `idle | loading | playing`, plus `error` (message indépendant).
   `ScaleDisplayer` démonte `Scale` pendant le refetch => le cache ne doit PAS
   vivre dans l'état du composant.
 - Cache : `Map<instrumentId, Promise<Tone.Sampler>>` au niveau module
-  (`utils/samplerCache.ts`). Obligatoire : `SampleLibrary.load` mute des tables
-  globales (`minify` supprime des échantillons à chaque appel, `ext` est global)
-  => ne jamais charger deux fois le même instrument. Échec => entrée retirée
-  (retry possible au clic suivant).
-- Chargement (vérifié dans la lib) : `SampleLibrary.load` retourne un
-  `Tone.Sampler` de façon SYNCHRONE (le `.d.ts` actuel `Promise<Sampler>` est
-  faux) ; la fin du chargement arrive par l'option `onload`, et la lib ne
-  relaie aucun `onerror`. Appel : `{ instruments: id, baseUrl:
-  \`${import.meta.env.BASE_URL}samples/\`, ext: '.mp3', minify: true, onload }`,
-  puis `toDestination()`. Détection d'échec : timeout 15 s (+ `Tone.loaded()` si
-  son rejet sur 404 est confirmé par le frontend). Fichiers attendus :
-  `public/samples/<id>/<Nom>.mp3`, nommage de la lib (`Cs4.mp3` pour `C#4`).
+  (`utils/samplerCache.ts`) : un instrument n'est chargé qu'une fois par
+  session. Échec => entrée retirée (retry possible au clic suivant).
+  `resetSamplerCache()` est réservé aux tests.
+- Chargement : `new Tone.Sampler({ urls, baseUrl:
+  `${import.meta.env.BASE_URL}samples/<id>/`, onload, onerror }).toDestination()`
+  construit depuis `SAMPLE_NOTES` (`global/sampleMaps.ts`, noms de fichiers
+  `Cs4.mp3` pour `C#4`). `@stellarogs/tonejs-instruments` n'est plus utilisée
+  (sa table note->fichier ne correspondait plus au dépôt amont ; dépendance et
+  `.d.ts` supprimés). Échec : `onerror` natif, plus un timeout de 15 s en
+  filet ; la promesse ne se règle qu'une fois (drapeau `settled`), un `onload`
+  tardif après timeout est ignoré. Seuls les samples qui sont le plus proche
+  d'une note jouable sont livrés (voir `ATTRIBUTION.md`, `SHA256SUMS`).
 - Erreur : `Alert` "Could not load <label>. Click a note or play to retry." ;
   n'empêche ni la navigation ni le changement d'instrument ; effacée au
   prochain essai ou à la fermeture.
@@ -155,25 +168,23 @@ active pendant sa durée.
 ## 7. Fichiers
 
 Créés :
-- `utils/playableNotes.ts` : `toPlayableNotes`, pure, testable.
-- `utils/samplerCache.ts` : `loadSampler(id): Promise<Tone.Sampler>`.
+- `utils/playableNotes.ts` : `toPlayableNotes`, pure, testée (vitest).
+- `utils/scheduleNotes.ts` : `scheduleNote`, `scheduleScale` (timers, voir §3).
+- `utils/samplerCache.ts` : `loadSampler(id)`, `resetSamplerCache()` (tests).
+- `global/sampleMaps.ts` : `SAMPLE_NOTES`, `OCTAVE_SHIFT`, `shiftOctave`.
 - `hooks/useInstrument.ts` : `instrument_Scales` + validation -> `{ instrument,
   setInstrument }` (sur `useQueryParam`).
 - `components/ScaleDisplayer/ScalePlayerControls.tsx` : ▶/■, `Select`, `Alert`.
+- `public/samples/<id>/*.mp3`, `ATTRIBUTION.md`, `SHA256SUMS`.
 
 Modifiés :
 - `hooks/useNotePlayer.ts` : réécrit (état, `playNote(i)`, `playScale()`,
   `stop()`, `activeIndex`, `loading`, `error`) ; paramètres `(names, instrument)`.
-  Appelé dans `Scale.tsx` (noms de `scale.notes`).
-- `types/tonejs-instruments.d.ts` : `load` retourne `Sampler`, ajouter `ext?`,
-  `minify?`, `onload?`.
 - `components/ScaleDisplayer/Scale.tsx` : insère `ScalePlayerControls`, passe
   `onPlay`/`active` aux `ScaleStep`.
 - `components/ScaleDisplayer/ScaleStep.tsx` : `ButtonBase`, `onPlay`, `active`,
-  `ariaLabel`.
-- `global/constants.ts` : `INSTRUMENTS`, `DEFAULT_INSTRUMENT`.
-- `public/samples/<id>/` : fichiers fournis après la recherche de licences
-  (+ attributions éventuelles).
+  `aria-label` "Play <nom>, <rôle>".
+- `global/constants.ts` : `INSTRUMENTS`, `DEFAULT_INSTRUMENT`, `TOOL_NAME`.
 
 ## 8. Hors scope
 
@@ -185,8 +196,6 @@ périmée de `searchParams`) et des valeurs `COLORS` qui se terminent par `;`.
 
 ## Questions ouvertes
 
-1. Aucun runner de tests web (`vitest` absent) : les exemples du §3 exigent d'en
-   ajouter un (dépendance de dev) ou de les couvrir autrement. Décision humaine.
-2. Langue des libellés/aria-labels : anglais (cohérent avec l'UI) retenu, alors
-   que le brief donnait un exemple français ; à confirmer.
-3. Plage des samples (octave 4-5, jusqu'à B5) à vérifier par instrument.
+Fermées : runner de tests (vitest ajouté), bibliothèque d'instruments (retirée,
+`Tone.Sampler` direct), plage des samples (C4-B5, C5-B6 pour le xylophone).
+Reste à confirmer : libellés et aria-labels en anglais (cohérent avec l'UI).

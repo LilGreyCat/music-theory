@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as Tone from 'tone';
 import { INSTRUMENTS } from '../global/constants';
+import { OCTAVE_SHIFT, shiftOctave } from '../global/sampleMaps';
 import { loadSampler } from '../utils/samplerCache';
 import { toPlayableNotes } from '../utils/playableNotes';
+import {
+  scheduleNote, scheduleScale, type PlaybackHooks,
+} from '../utils/scheduleNotes';
 
-export const NOTE_INTERVAL_S = 0.45;
-export const NOTE_DURATION_S = 0.6;
-export const SINGLE_NOTE_DURATION_S = 0.8;
+export {
+  NOTE_INTERVAL_S, NOTE_DURATION_S, SINGLE_NOTE_DURATION_S,
+} from '../utils/scheduleNotes';
 
 export type PlayerStatus = 'idle' | 'loading' | 'playing';
 
@@ -16,9 +20,9 @@ const errorMessage = (instrument: string): string => {
     'Click a note or play to retry.';
 };
 
-const safePlayable = (names: string[]): string[] => {
+const safePlayable = (names: string[], shift: number): string[] => {
   try {
-    return toPlayableNotes(names);
+    return toPlayableNotes(names).map((n) => shiftOctave(n, shift));
   } catch (err) {
     console.error(err);
     return [];
@@ -31,9 +35,10 @@ const safePlayable = (names: string[]): string[] => {
  */
 export const useNotePlayer = (names: string[], instrument: string) => {
   const namesKey = names.join(',');
+  const shift = OCTAVE_SHIFT[instrument] ?? 0;
   const playable = useMemo(
-    () => safePlayable(namesKey ? namesKey.split(',') : []),
-    [namesKey],
+    () => safePlayable(namesKey ? namesKey.split(',') : [], shift),
+    [namesKey, shift],
   );
 
   const [status, setStatus] = useState<PlayerStatus>('idle');
@@ -47,8 +52,12 @@ export const useNotePlayer = (names: string[], instrument: string) => {
   const loadingRef = useRef(false);
   const mountedRef = useRef(true);
 
-  const later = (fn: () => void, seconds: number) => {
-    timersRef.current.push(window.setTimeout(fn, seconds * 1000));
+  const hooks: PlaybackHooks = {
+    later: (fn, seconds) => {
+      timersRef.current.push(window.setTimeout(fn, seconds * 1000));
+    },
+    setActiveIndex,
+    setPlaying: (p) => setStatus(p ? 'playing' : 'idle'),
   };
 
   const halt = useCallback(() => {
@@ -100,30 +109,10 @@ export const useNotePlayer = (names: string[], instrument: string) => {
   };
 
   const playNote = (index: number) =>
-    run((sampler) => {
-      sampler.triggerAttackRelease(
-        playable[index], SINGLE_NOTE_DURATION_S, Tone.now(),
-      );
-      setActiveIndex(index);
-      later(() => setActiveIndex(null), SINGLE_NOTE_DURATION_S);
-    });
+    run((sampler) => scheduleNote(sampler, playable[index], index, hooks));
 
   const playScale = () =>
-    run((sampler) => {
-      const start = Tone.now();
-      const count = playable.length;
-      playable.forEach((note, i) => {
-        sampler.triggerAttackRelease(
-          note, NOTE_DURATION_S, start + i * NOTE_INTERVAL_S,
-        );
-        // The last pitch (octave) has no card: it clears the highlight.
-        later(() => setActiveIndex(i < count - 1 ? i : null),
-          i * NOTE_INTERVAL_S);
-      });
-      setStatus('playing');
-      later(() => setStatus('idle'),
-        (count - 1) * NOTE_INTERVAL_S + NOTE_DURATION_S);
-    });
+    run((sampler) => scheduleScale(sampler, playable, hooks));
 
   // Stop on instrument/notes change (cleanup) and on unmount.
   useEffect(() => {
