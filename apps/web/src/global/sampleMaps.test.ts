@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_INSTRUMENT, INSTRUMENTS } from './constants';
-import { SAMPLE_NOTES } from './sampleMaps';
+import { OCTAVE_SHIFT, SAMPLE_NOTES, shiftOctave } from './sampleMaps';
 
 /**
  * Files really present in `public/samples/<id>/*.mp3`, as "<id>/<file>".
@@ -63,5 +63,31 @@ describe('sample map consistency', () => {
   it('has no sample folder without an instrument', () => {
     const folders = new Set([...present].map((file) => file.split('/')[0]));
     expect([...folders].sort()).toEqual([...ids].sort());
+  });
+});
+
+describe('shiftOctave', () => {
+  it('adds octaves and keeps the pitch name', () => {
+    expect(shiftOctave('C#4', 1)).toBe('C#5');
+    expect(shiftOctave('A5', 2)).toBe('A7');
+    expect(shiftOctave('D#4', -1)).toBe('D#3');
+  });
+
+  it('leaves the note unchanged for 0', () => {
+    expect(shiftOctave('C#4', 0)).toBe('C#4');
+    expect(shiftOctave('B4', 0)).toBe('B4');
+  });
+});
+
+describe('OCTAVE_SHIFT', () => {
+  it('only the xylophone is shifted, by one octave', () => {
+    expect(OCTAVE_SHIFT.xylophone).toBe(1);
+    expect(Object.entries(OCTAVE_SHIFT).filter(([, n]) => n !== 0)).toEqual([
+      ['xylophone', 1],
+    ]);
+  });
+
+  it('keys are a subset of INSTRUMENTS', () => {
+    for (const id of Object.keys(OCTAVE_SHIFT)) expect(ids).toContain(id);
   });
 });
