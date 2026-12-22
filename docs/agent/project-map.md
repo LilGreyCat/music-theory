@@ -17,7 +17,7 @@
 | Backend | `apps/api/` (point d'entrée `cmd/server/main.go`) | Go | backend |
 | Infra | `.github/`, `Makefile`, `.editorconfig` | GitHub Actions, Make | devops |
 | Specs/contrats | `docs/specs/` | Markdown | design |
-| Tests transverses | `apps/api/tests/` (Go) ; aucun test côté web | Go test | test |
+| Tests transverses | `apps/api/tests/` (Go) ; tests web colocalisés `apps/web/src/**/*.test.ts` | Go test, Vitest | test |
 
 ## Contrats canoniques
 
@@ -44,7 +44,11 @@ Depuis la racine (`make help` liste tout).
 
 ### Tests
 
-- `make test` : `go test ./...` dans `apps/api`. Pas de runner de tests côté web.
+- `make test` : `go test ./...` dans `apps/api`, puis `npm test` (`vitest run`,
+  environnement node) dans `apps/web`.
+- Web seul : `cd apps/web && npm test`. Tests purs uniquement (pas de jsdom ni de
+  Testing Library) : `src/utils/playableNotes.test.ts`, `src/global/sampleMaps.test.ts`
+  (cohérence `SAMPLE_NOTES` / `INSTRUMENTS` / fichiers de `public/samples/`).
 
 ### Docker / infra
 

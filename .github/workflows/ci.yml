@@ -107,10 +107,8 @@ jobs:
         run: npx tsc -b
       - name: Lint
         run: $PM run lint
-      # TODO : réactiver quand vitest sera ajouté aux devDependencies de apps/web
-      # (aucun test runner n'est installé : npx téléchargerait une dépendance non déclarée).
-      # - name: Tests
-      #   run: $PM run test
+      - name: Tests
+        run: $PM test
       - name: Build
         run: $PM run build
 
