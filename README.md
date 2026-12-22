@@ -48,14 +48,17 @@ adaptez aussi ce proxy.
 | `dev-api` | lance l'API Go |
 | `dev-web` | lance le serveur de dev Vite |
 | `build` | compile l'API (`apps/api/bin/server`) et le front (`apps/web/dist`) |
-| `test` | tests Go (pas encore de tests côté web) |
+| `test` | tests Go puis tests web (Vitest) |
 | `lint` | gofmt + go vet, puis eslint |
 | `clean` | supprime les artefacts de build |
+
+Les samples audio (`apps/web/public/samples/`) sont sous licence CC0 (VSCO 2 CE) ;
+voir `apps/web/public/samples/ATTRIBUTION.md`.
 
 ## Contribution
 
 - Branches : `feature/…`, `fix/…`, `chore/…`, créées depuis `main`.
 - Ouvrir une PR vers `main` (template dans `.github/pull_request_template.md`).
 - La CI (`.github/workflows/ci.yml`) doit être verte : gofmt, vet, tests Go,
-  govulncheck, puis typecheck, lint et build du front.
+  govulncheck, puis typecheck, lint, tests (Vitest) et build du front.
 - Ne jamais versionner de `.env` ; ajouter toute nouvelle variable à `.env.example`.

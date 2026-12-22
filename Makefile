@@ -21,8 +21,9 @@ build: ## Compile l'API et le front
 	$(MAKE) -C $(API) build
 	cd $(WEB) && npm run build
 
-test: ## Lance les tests de l'API (le front n'a pas encore de tests)
+test: ## Lance les tests de l'API et du front (vitest)
 	$(MAKE) -C $(API) test
+	cd $(WEB) && npm test
 
 lint: ## Vérifie le formatage et le lint des deux apps
 	$(MAKE) -C $(API) lint
